@@ -123,7 +123,7 @@ export default function About() {
               <tr>
                 <td>Mapa base, calles, límite distrital</td>
                 <td>Cartografía real</td>
-                <td>OpenStreetMap (teselas CARTO)</td>
+                <td>Mapa base Esri Light Gray (datos de Esri, HERE, Garmin y OpenStreetMap)</td>
               </tr>
               <tr>
                 <td>Rutas T21, T26, T28 y sus paraderos</td>

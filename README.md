@@ -85,7 +85,7 @@ Atajos por URL: `/mapa?paradero=W1647620`, `/mapa?ruta=P1`, `/panel/W1647620?mod
 | Dato | Origen | Script |
 |---|---|---|
 | Paraderos T21, T26, T28 (nombre y coordenada) | WikiRoutes, fuente colaborativa, consultada el 05/12/2026 | `scripts/01_extraer_paraderos_wikiroutes.py` |
-| Mapa base | Teselas CARTO «light_all» con datos de OpenStreetMap (funcionan desde cualquier dominio y desde un archivo local) | — |
+| Mapa base | Teselas Esri «Light Gray Canvas» (sin clave; funcionan desde cualquier dominio y desde un archivo local). Antes se usaron OSM y CARTO, pero bloquean o piden clave fuera de su dominio | — |
 | Trazado sobre calles | OSRM sobre la red vial de OpenStreetMap | `scripts/02_trazar_rutas_osrm.py` |
 | Ruta propuesta P1 | Puntos ancla geocodificados con Nominatim (OSM); variante sin giros en U | `scripts/03_trazar_ruta_propuesta.py`, `scripts/03b_comparar_variantes_p1.py` |
 | Red final | Fusión, proyección de paraderos, sectores, fuentes | `scripts/04_generar_red.py` |

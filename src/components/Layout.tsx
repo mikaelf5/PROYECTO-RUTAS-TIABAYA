@@ -112,7 +112,7 @@ export default function Layout() {
           <div>
             <strong className="text-body">Tiabaya en Ruta</strong> · Prototipo académico de innovación · Tiabaya, Arequipa, Perú
           </div>
-          <div>Mapa © colaboradores de OpenStreetMap · CARTO</div>
+          <div>Mapa base © Esri · colaboradores de OpenStreetMap</div>
         </div>
       </footer>
 

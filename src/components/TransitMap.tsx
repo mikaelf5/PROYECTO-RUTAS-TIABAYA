@@ -142,13 +142,18 @@ export default function TransitMap({
       preferCanvas: false,
     });
     mapRef.current = map;
-    // Teselas CARTO (datos de OpenStreetMap). A diferencia de tile.openstreetmap.org, funcionan
-    // desde cualquier dominio y también al abrir el archivo HTML directamente (file://).
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    // Teselas Esri "Light Gray Canvas": no piden clave y funcionan desde cualquier dominio
+    // y también al abrir el archivo HTML directamente (file://).
+    const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+    L.tileLayer(esri + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 16,
       maxZoom: 20,
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+        'Mapa base &copy; <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a>, HERE, Garmin, &copy; colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(map);
+    L.tileLayer(esri + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+      maxNativeZoom: 16,
+      maxZoom: 20,
     }).addTo(map);
     const zoomClass = () => el.current?.classList.toggle('z-low', map.getZoom() < 14);
     map.on('zoomend', zoomClass);
