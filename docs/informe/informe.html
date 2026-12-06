@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Tiabaya en Ruta: Diseño y funcionamiento del Sistema Inteligente de Información y Monitoreo del Transporte Público</title>
+<link rel="stylesheet" href="informe.css" />
+</head>
+<body>
+
+<!-- ============================ 1. PORTADA ============================ -->
+<div class="cover">
+  <svg class="cover__map" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 80 C 40 60, 70 120, 120 100 S 190 40, 230 70" stroke="#2bb3a3" stroke-width="2.4" fill="none"/>
+    <path d="M-10 150 C 50 170, 90 110, 140 140 S 200 200, 230 180" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+    <path d="M30 -10 C 50 60, 20 140, 70 200 S 120 280, 100 310" stroke="#f2b134" stroke-width="1.8" fill="none"/>
+    <path d="M160 -10 C 150 70, 190 120, 170 200 S 140 260, 170 310" stroke="#a23b9c" stroke-width="1.8" fill="none"/>
+  </svg>
+  <div class="cover__inner">
+    <span class="cover__tag">PROYECTO DE INNOVACIÓN · PROTOTIPO ACADÉMICO CON DATOS SIMULADOS</span>
+    <h1>Tiabaya en Ruta<span>:</span> Diseño y funcionamiento del Sistema Inteligente de Información y Monitoreo del Transporte Público</h1>
+    <div class="cover__sub">Distrito de Tiabaya, provincia y departamento de Arequipa, Perú</div>
+    <div class="cover__phrase">«Que esperar el transporte deje de ser una incertidumbre: conoce tu ruta y cuánto falta para que llegue.»</div>
+    <div class="cover__shot"><img src="../capturas/02_mapa_en_vivo.jpg" alt="Captura del mapa en vivo del prototipo" /></div>
+    <div class="cover__meta">
+      <span>Documento técnico del prototipo web · Versión 1.0 · Diciembre de 2026</span>
+      <span>Captura real del prototipo (mapa en vivo, 07:35 hora simulada)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ ÍNDICE ============================ -->
+<section style="page-break-before:auto">
+  <h2>Contenido</h2>
+  <ol class="toc">
+    <li><span>01</span>Portada</li>
+    <li><span>02</span>Resumen ejecutivo</li>
+    <li><span>03</span>Contexto territorial de Tiabaya</li>
+    <li><span>04</span>Descripción del problema y evidencia encontrada</li>
+    <li><span>05</span>Objetivo general y objetivos específicos</li>
+    <li><span>06</span>Descripción de la solución</li>
+    <li><span>07</span>Investigación preliminar de rutas y paraderos</li>
+    <li><span>08</span>Rutas documentadas y rutas propuestas</li>
+    <li><span>09</span>Arquitectura general del sistema</li>
+    <li><span>10</span>Flujo de información: del GPS al pasajero</li>
+    <li><span>11</span>Funcionamiento del motor de simulación</li>
+    <li><span>12</span>Cálculo de los tiempos estimados de llegada</li>
+    <li><span>13</span>Módulos de la plataforma</li>
+    <li><span>14</span>Funcionamiento del panel electrónico</li>
+    <li><span>15</span>Escenarios demostrativos</li>
+    <li><span>16</span>Tecnologías utilizadas</li>
+    <li><span>17</span>Pruebas funcionales realizadas</li>
+    <li><span>18</span>Beneficios e impacto potencial</li>
+    <li><span>19</span>Limitaciones del prototipo</li>
+    <li><span>20</span>Requisitos para una futura conexión a GPS reales</li>
+    <li><span>21</span>Conclusiones</li>
+    <li><span>22</span>Fuentes y referencias</li>
+    <li><span>A</span>Anexo A. Guía breve de demostración</li>
+    <li><span>B</span>Anexo B. Estructura del pitch (máx. 5 minutos)</li>
+    <li><span>C</span>Anexo C. Guion de video o audio (1–1,5 min)</li>
+  </ol>
+
+  <div class="box box--warn" style="margin-top:8mm">
+    <h4>Cómo leer este documento</h4>
+    <p>Este informe describe la aplicación que realmente se desarrolló. Todas las imágenes son <b>capturas de pantalla auténticas</b> del prototipo en ejecución, generadas automáticamente con un navegador sin interfaz (script <code>scripts/05_capturas.mjs</code>).</p>
+    <p style="margin:0">A lo largo del texto se distinguen tres tipos de información:
+      <span class="tag tag--doc">Documentada</span> (fuente pública, pendiente de confirmación oficial),
+      <span class="tag tag--prop">Propuesta — no oficial</span> (diseño académico) y
+      <span class="tag tag--sim">Simulada</span> (vehículos, horarios, GPS, tiempos de llegada).</p>
+  </div>
+</section>
+
+<!-- ============================ 2. RESUMEN ============================ -->
+<section>
+  <span class="sec-num">02</span>
+  <h2>Resumen ejecutivo</h2>
+  <p class="lead">En Tiabaya, esperar el transporte público suele significar no saber cuándo llegará la siguiente unidad. <b>Tiabaya en Ruta</b> propone un sistema de información al pasajero que muestre rutas, paraderos, horarios programados y el tiempo estimado de llegada de cada vehículo, tanto en una plataforma web como en paneles electrónicos instalados en los paraderos.</p>
+  <p>Se desarrolló un <b>prototipo web funcional</b> que demuestra el sistema de principio a fin con datos simulados: un mapa interactivo sobre cartografía real de OpenStreetMap, tres rutas documentadas en una fuente colaborativa (T21, T26 y T28), una ruta propuesta de cobertura (P1), 167 paraderos, 31 vehículos simulados que se desplazan de forma continua sobre las calles, cálculo de tiempos estimados de llegada (ETA), comparación entre hora programada y estimada, un panel electrónico de paradero y un centro de control con escenarios de operación.</p>
+
+  <div class="grid3" style="margin:5mm 0">
+    <div class="card"><div class="kpi">4</div><small>rutas: 3 documentadas (fuente colaborativa) y 1 propuesta no oficial</small></div>
+    <div class="card"><div class="kpi">167</div><small>paraderos: 161 con coordenada publicada y 6 propuestos</small></div>
+    <div class="card"><div class="kpi">31</div><small>vehículos simulados con programación configurable</small></div>
+  </div>
+
+  <h3>Qué demuestra el prototipo</h3>
+  <ul class="check">
+    <li>Un pasajero elige un paradero de Tiabaya y ve qué líneas pasan, hacia dónde van y cuánto falta para la próxima unidad.</li>
+    <li>Las combis se mueven sobre el mapa siguiendo la geometría real de las calles, frenan y se detienen en los paraderos.</li>
+    <li>El mapa, las consultas, el panel electrónico y el centro de control usan <b>un único motor de simulación</b>, por lo que siempre muestran los mismos datos.</li>
+    <li>Los escenarios de retraso, intervalo irregular y unidad fuera de servicio modifican los tiempos estimados en todas las vistas.</li>
+    <li>La arquitectura separa la fuente de datos: hoy un proveedor simulado; mañana, con autorización, un proveedor GPS real.</li>
+  </ul>
+
+  <div class="box box--warn">
+    <h4>Advertencia</h4>
+    <p style="margin:0">El prototipo <b>no está conectado a GPS reales</b> ni a sistemas de las empresas. Los horarios y frecuencias son parámetros de simulación, no programación oficial. Los recorridos documentados proceden de WikiRoutes (fuente colaborativa) y requieren confirmación de la Municipalidad Provincial de Arequipa. La ruta P1 es una propuesta académica.</p>
+  </div>
+
+  <figure>
+    <img src="../capturas/01_inicio.jpg" alt="Página de inicio" />
+    <figcaption><b>Figura 1.</b> Página de inicio: indicador «Modo demostración — datos simulados», totales de rutas, paraderos y vehículos activos, mapa y próximas llegadas destacadas.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ 3. CONTEXTO ============================ -->
+<section>
+  <span class="sec-num">03</span>
+  <h2>Contexto territorial de Tiabaya</h2>
+  <p>Tiabaya es uno de los distritos de la provincia de Arequipa. Según la cartografía de OpenStreetMap utilizada en el prototipo, se ubica al suroeste de la ciudad, en el valle del río Chili, y limita con distritos como Sachaca, Jacobo Hunter y Uchumayo. Su territorio combina un núcleo urbano en torno a la Plaza de Tiabaya, sectores residenciales como Pampas Nuevas, San José, Alto San José, Santa Teresa o Patasagua, y amplias zonas agrícolas y de ladera.</p>
+  <p>Las rutas que conectan Tiabaya con el centro de Arequipa atraviesan otros distritos (Sachaca, Tingo, Cercado). La ruta T28 empieza en <b>Congata</b> y pasa por <b>Cerro Verde</b>, sectores del distrito de <b>Uchumayo</b>: el prototipo los identifica como tales y no los presenta como parte de Tiabaya.</p>
+
+  <figure>
+    <img src="../capturas/04_mapa_ruta_T26.jpg" alt="Mapa con la ruta T26 resaltada" />
+    <figcaption><b>Figura 2.</b> Mapa en vivo con la ruta T26 resaltada. Se aprecian el límite distrital referencial (línea discontinua, OpenStreetMap), los sectores de cobertura analizados (círculos ámbar) y los vehículos simulados.</figcaption>
+  </figure>
+
+  <h3>Capas territoriales del prototipo</h3>
+  <table>
+    <thead><tr><th>Capa</th><th>Contenido</th><th>Origen</th></tr></thead>
+    <tbody>
+      <tr><td>Mapa base</td><td>Calles, ríos, relieve urbano, nombres de lugares</td><td>Teselas estándar de OpenStreetMap, con atribución visible</td></tr>
+      <tr><td>Límite distrital</td><td>Polígono referencial de Tiabaya</td><td>OpenStreetMap vía Nominatim (referencial, no oficial)</td></tr>
+      <tr><td>Rutas</td><td>Geometría de ida, vuelta o circuito</td><td>Calculada con OSRM sobre la red vial de OSM</td></tr>
+      <tr><td>Paraderos</td><td>161 coordenadas publicadas + 6 propuestas</td><td>WikiRoutes / Nominatim (OSM)</td></tr>
+      <tr><td>Sectores de cobertura</td><td>Patasagua, Alto San José, Santa Teresa, Las Peñas</td><td>Mencionados por Diario El Pueblo (2024), ubicados con Nominatim</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 4. PROBLEMA ============================ -->
+<section>
+  <span class="sec-num">04</span>
+  <h2>Descripción del problema y evidencia encontrada</h2>
+  <p class="lead">Según el testimonio que origina el proyecto, los usuarios pueden esperar 10, 15, 20 o incluso 25 minutos sin saber con certeza cuándo llegará la siguiente unidad. Sin información no es posible planificar el viaje, se pierde tiempo y se genera incertidumbre.</p>
+
+  <div class="box">
+    <h4>Evidencia periodística (2024)</h4>
+    <p><i>Diario El Pueblo</i> publicó el 12 de agosto de 2024 que, de aproximadamente 78 unidades habilitadas mencionadas por la autoridad distrital, solo entre 50 y 60 estarían operando activamente, y señaló dificultades de cobertura en <b>Patasagua, Alto San José, Santa Teresa y Las Peñas</b>, con más de 3 000 residentes afectados según la información recogida por el medio.</p>
+    <p style="margin:0"><b>Estas cifras corresponden a una nota periodística de 2024</b>; no son un censo actual ni una cifra verificada para 2026. El proyecto no añade estadísticas, encuestas ni tiempos promedio propios.</p>
+  </div>
+
+  <h3>Cuatro dimensiones del problema</h3>
+  <div class="grid2">
+    <div class="card"><h4>1. Falta de predictibilidad</h4><p class="small" style="margin:0">El pasajero desconoce cuándo llegará el siguiente vehículo.</p></div>
+    <div class="card"><h4>2. Información insuficiente</h4><p class="small" style="margin:0">No existe una herramienta unificada y visible para consultar rutas, paraderos y próximas llegadas.</p></div>
+    <div class="card"><h4>3. Dificultad para supervisar</h4><p class="small" style="margin:0">Sin una visualización integrada es difícil saber si las unidades cumplen los horarios programados.</p></div>
+    <div class="card"><h4>4. Cobertura desigual</h4><p class="small" style="margin:0">Hay sectores del distrito señalados públicamente por dificultades de acceso al transporte.</p></div>
+  </div>
+
+  <h3>Población beneficiaria</h3>
+  <ul>
+    <li>Residentes de Tiabaya que usan transporte público; estudiantes y trabajadores que planifican sus desplazamientos.</li>
+    <li>Adultos mayores y personas que necesitan reducir tiempos de espera; visitantes que no conocen las rutas.</li>
+    <li>Operadores y autoridades, como beneficiarios potenciales de una mejor visualización del servicio.</li>
+  </ul>
+  <p class="small muted">Para validar el problema en una fase posterior se recomienda: encuestas a usuarios, observación de tiempos de espera en paraderos y entrevistas a transportistas y autoridades.</p>
+</section>
+
+<!-- ============================ 5. OBJETIVOS ============================ -->
+<section>
+  <span class="sec-num">05</span>
+  <h2>Objetivo general y objetivos específicos</h2>
+  <div class="box">
+    <h4>Objetivo general</h4>
+    <p style="margin:0">Diseñar y desarrollar un prototipo digital de un sistema inteligente de información y monitoreo del transporte público en Tiabaya que permita visualizar rutas, paraderos, horarios programados y tiempos estimados de llegada mediante una simulación de vehículos con GPS.</p>
+  </div>
+  <table>
+    <thead><tr><th style="width:52%">Objetivo específico</th><th>Cómo se cumple en el prototipo</th></tr></thead>
+    <tbody>
+      <tr><td>1. Representar en un mapa las rutas documentadas que atraviesan Tiabaya y su entorno.</td><td>T21, T26 y T28 en el mapa en vivo, con fuente y advertencia de verificación.</td></tr>
+      <tr><td>2. Incorporar rutas propuestas diferenciadas de las documentadas.</td><td>Ruta P1 con línea discontinua, insignia rayada y etiqueta «PROPUESTA — NO OFICIAL».</td></tr>
+      <tr><td>3. Simular vehículos que recorren las rutas y transmiten posiciones GPS ficticias.</td><td>31 unidades con posición, velocidad, sentido y estado, actualizadas cada segundo simulado.</td></tr>
+      <tr><td>4. Calcular y mostrar tiempos estimados de llegada.</td><td>ETA por paradero en mapa, consulta de paraderos, panel e inicio.</td></tr>
+      <tr><td>5. Simular horarios programados e intervalos de salida.</td><td>Horario de inicio/fin, intervalo y flota por ruta; editable en el centro de control.</td></tr>
+      <tr><td>6. Crear una interfaz de consulta para pasajeros.</td><td>Secciones Rutas y Paraderos con búsqueda.</td></tr>
+      <tr><td>7. Crear una pantalla que simule un panel electrónico de paradero.</td><td>Panel de alto contraste con pantalla completa y ventana de presentación.</td></tr>
+      <tr><td>8. Crear una vista de monitoreo o centro de control.</td><td>Tabla de vehículos, indicadores, escenarios, programación y bitácora.</td></tr>
+      <tr><td>9. Documentar la conexión futura a datos GPS reales.</td><td>Capa <code>TransitDataProvider</code> y secciones 10 y 20 de este informe.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 6. SOLUCIÓN ============================ -->
+<section>
+  <span class="sec-num">06</span>
+  <h2>Descripción de la solución</h2>
+  <p class="lead">La propuesta adapta la lógica de información al pasajero de redes como el Metro de Madrid —mapa de líneas, paraderos identificados y paneles con las próximas llegadas— a la realidad de las combis y buses de Tiabaya. <b>No se pretende construir un metro ni copiar su infraestructura.</b></p>
+
+  <svg class="diagram" viewBox="0 0 700 190" role="img" aria-label="Tres componentes integrados">
+    <g font-family="SG" font-size="13">
+      <rect x="5" y="20" width="210" height="150" rx="12" fill="#e3eef4" stroke="#9dbbcf"/>
+      <text x="110" y="50" text-anchor="middle" font-weight="700" fill="#0b3c5d">A · Planificación</text>
+      <text x="110" y="76" text-anchor="middle" font-family="AH" font-size="11.5" fill="#2c3e50">Rutas y sentidos</text>
+      <text x="110" y="94" text-anchor="middle" font-family="AH" font-size="11.5" fill="#2c3e50">Paraderos ordenados</text>
+      <text x="110" y="112" text-anchor="middle" font-family="AH" font-size="11.5" fill="#2c3e50">Horario e intervalo</text>
+      <text x="110" y="130" text-anchor="middle" font-family="AH" font-size="11.5" fill="#2c3e50">Flota y velocidad</text>
+      <text x="110" y="152" text-anchor="middle" font-family="AH" font-size="10.5" fill="#5b6b7a">documentada / propuesta</text>
+      <rect x="245" y="20" width="210" height="150" rx="12" fill="#0b3c5d"/>
+      <text x="350" y="50" text-anchor="middle" font-weight="700" fill="#fff">B · Monitoreo</text>
+      <text x="350" y="76" text-anchor="middle" font-family="AH" font-size="11.5" fill="#dbe9f0">Posición GPS (simulada)</text>
+      <text x="350" y="94" text-anchor="middle" font-family="AH" font-size="11.5" fill="#dbe9f0">Velocidad y estado</text>
+      <text x="350" y="112" text-anchor="middle" font-family="AH" font-size="11.5" fill="#dbe9f0">Próximo paradero</text>
+      <text x="350" y="130" text-anchor="middle" font-family="AH" font-size="11.5" fill="#dbe9f0">Programada vs. estimada</text>
+      <rect x="485" y="20" width="210" height="150" rx="12" fill="#2bb3a3"/>
+      <text x="590" y="50" text-anchor="middle" font-weight="700" fill="#062a26">C · Información</text>
+      <text x="590" y="76" text-anchor="middle" font-family="AH" font-size="11.5" fill="#062a26">Plataforma web</text>
+      <text x="590" y="94" text-anchor="middle" font-family="AH" font-size="11.5" fill="#062a26">(computadora y teléfono)</text>
+      <text x="590" y="120" text-anchor="middle" font-family="AH" font-size="11.5" fill="#062a26">Panel electrónico</text>
+      <text x="590" y="138" text-anchor="middle" font-family="AH" font-size="11.5" fill="#062a26">en el paradero</text>
+      <path d="M215 95 H243" stroke="#0b3c5d" stroke-width="2" marker-end="url(#a1)"/>
+      <path d="M455 95 H483" stroke="#0b3c5d" stroke-width="2" marker-end="url(#a1)"/>
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0b3c5d"/></marker></defs>
+    </g>
+  </svg>
+
+  <div class="grid3">
+    <div class="card"><h4>A. Planificación del servicio</h4><p class="small" style="margin:0">Cada ruta define código, terminales, sentidos, paraderos ordenados, horario de inicio y fin, intervalo entre salidas, cantidad de vehículos, tiempo de recorrido y estado (documentada o propuesta). La programación es editable desde el centro de control.</p></div>
+    <div class="card"><h4>B. Monitoreo de vehículos</h4><p class="small" style="margin:0">Cada unidad tiene código, ruta, sentido, posición, velocidad, estado (en circulación, detenida en paradero, retrasada, fuera de servicio…), próximo paradero, hora programada y hora estimada.</p></div>
+    <div class="card"><h4>C. Información al pasajero</h4><p class="small" style="margin:0">La web y el panel electrónico consultan el mismo estado simulado, por lo que sus datos coinciden siempre.</p></div>
+  </div>
+
+  <figure style="margin-top:6mm">
+    <img src="../capturas/03_mapa_paradero.jpg" alt="Paradero seleccionado en el mapa" />
+    <figcaption><b>Figura 3.</b> Experiencia central: al seleccionar el paradero «Pardo (Plaza de Tiabaya)» se muestran las líneas que pasan, el destino, la hora programada y estimada y cuánto falta para cada unidad.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ 7. INVESTIGACIÓN ============================ -->
+<section>
+  <span class="sec-num">07</span>
+  <h2>Investigación preliminar de rutas y paraderos</h2>
+  <p>El 05/12/2026 se consultaron las fichas públicas de WikiRoutes de las rutas T21, T26 y T28 del Sistema Integrado de Transporte (SIT) de Arequipa. Cada ficha publica el itinerario de ida y de vuelta con el nombre de cada parada y su coordenada. Esos datos se extrajeron con un script reproducible (<code>scripts/01_extraer_paraderos_wikiroutes.py</code>).</p>
+  <p>También se buscaron fuentes oficiales más recientes (Municipalidad Provincial de Arequipa, Municipalidad Distrital de Tiabaya, SIT). <b>No se encontró en línea un padrón oficial con la geometría vigente de estas rutas</b>; por ello se usa la fuente colaborativa, siempre con advertencia de confirmación oficial pendiente.</p>
+
+  <table>
+    <thead><tr><th>Ruta</th><th>Recorrido publicado</th><th>Sentido</th><th>Paraderos</th><th>Longitud*</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge" style="background:#2B59C3">T21</span></td><td>Pueblo Tradicional de Tiabaya ↔ La Merced (Cercado)</td><td>Ida<br/>Vuelta</td><td>27<br/>33</td><td>11,0 km<br/>11,4 km</td></tr>
+      <tr><td><span class="badge" style="background:#A23B9C">T26</span></td><td>Terminal Pampas Nuevas (Tiabaya) ↔ Gratersa</td><td>Ida<br/>Vuelta</td><td>36<br/>34</td><td>11,4 km<br/>11,8 km</td></tr>
+      <tr><td><span class="badge" style="background:#16807A">T28</span></td><td>Terminal Congata (Uchumayo) ↔ La Merced (Cercado)</td><td>Ida<br/>Vuelta</td><td>37<br/>39</td><td>15,3 km<br/>14,4 km</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">* Longitud del trazado calculado por OSRM entre los paraderos publicados; no es una medición oficial.</p>
+
+  <h3>Procedimiento GIS</h3>
+  <ol class="steps">
+    <li><b>Extracción.</b> Nombres y coordenadas de paraderos de cada sentido, tal como los publica la fuente.</li>
+    <li><b>Fusión.</b> Un mismo identificador de parada usado por varias rutas se trata como un solo paradero (p. ej., «Las Praderas de Tiabaya», servido por T26 y T28). Paraderos homónimos en lados opuestos de la vía se mantienen separados y se distinguen por su destino («hacia Gratersa», «hacia La Merced»).</li>
+    <li><b>Trazado sobre calles.</b> Se solicitó a OSRM (motor de rutas sobre la red vial de OpenStreetMap) el camino que une los paraderos en orden. Así las líneas siguen calles existentes y no atraviesan terrenos o quebradas.</li>
+    <li><b>Control de calidad.</b> Se verificó que ningún paradero quedara a más de 40 m de la vía y que ningún tramo entre paraderos consecutivos superara tres veces la distancia en línea recta (indicio de desvío). No se detectaron anomalías en T21, T26 ni T28.</li>
+    <li><b>Proyección.</b> Cada paradero se proyecta sobre la geometría para conocer su distancia desde el inicio del recorrido, dato que usa el motor para mover vehículos y calcular el ETA.</li>
+  </ol>
+
+  <div class="box box--warn">
+    <h4>Sobre los horarios publicados por terceros</h4>
+    <p style="margin:0">La ficha de WikiRoutes incluye información de horarios y frecuencias. Siguiendo la especificación del proyecto, <b>no se usan como programación oficial</b>: las frecuencias del prototipo son parámetros de simulación configurables.</p>
+  </div>
+</section>
+
+<!-- ============================ 8. DOCUMENTADAS VS PROPUESTAS ============================ -->
+<section>
+  <span class="sec-num">08</span>
+  <h2>Rutas documentadas y rutas propuestas</h2>
+  <table>
+    <thead><tr><th>Elemento</th><th>Clasificación</th><th>Tratamiento visual</th></tr></thead>
+    <tbody>
+      <tr><td>T21, T26, T28 y sus 161 paraderos</td><td><span class="tag tag--doc">Documentada · por confirmar</span></td><td>Línea continua de color; enlace a la fuente y fecha de consulta; advertencia de verificación.</td></tr>
+      <tr><td>Ruta P1 y 6 paraderos propuestos</td><td><span class="tag tag--prop">Propuesta — no oficial</span></td><td>Línea discontinua naranja, insignia rayada, paraderos con borde discontinuo y nota «ubicación referencial».</td></tr>
+      <tr><td>Vehículos, horarios, intervalos, GPS, ETA, retrasos</td><td><span class="tag tag--sim">Simulado</span></td><td>Aviso permanente «Simulación académica — datos ficticios, no operativos».</td></tr>
+      <tr><td>Mapa base, calles, límite distrital</td><td><span class="tag tag--real">Cartografía real</span></td><td>Atribución visible a OpenStreetMap.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ruta propuesta P1 — Circuito Patasagua – Alto San José</h3>
+  <div class="grid2">
+    <div>
+      <p>P1 explora cómo mejorar la cobertura de los sectores mencionados en prensa. Es un circuito de <b>10,3 km</b> que sale de la Plaza de Tiabaya (paradero documentado existente) y recorre San José, Alto San José, Santa Teresa y Patasagua antes de volver a la plaza.</p>
+      <ul class="small">
+        <li>Los puntos ancla se geocodificaron con Nominatim (OSM) y se ajustaron a la vía más cercana (desvío máximo de 39 m).</li>
+        <li>Se compararon cuatro variantes de orden con OSRM y se eligió la única <b>sin giros en U</b> (<code>scripts/03b_comparar_variantes_p1.py</code>).</li>
+        <li><b>Patasagua Alto</b> se excluyó porque en OSM su acceso es un tramo sin salida.</li>
+        <li><b>Las Peñas</b> no se incluyó: el sector OSM «Virgen de las Peñas» solo tiene acceso desde la Plaza (ida y vuelta) y ya es un paradero documentado de T28. La correspondencia entre «Las Peñas» (prensa) y «Virgen de las Peñas» (OSM) está pendiente de confirmar.</li>
+      </ul>
+    </div>
+    <figure style="margin:0"><img src="../capturas/05_mapa_ruta_propuesta_P1.jpg" alt="Ruta propuesta P1" /><figcaption><b>Figura 4.</b> Ruta P1 resaltada, con su etiqueta de propuesta y la nota de verificación.</figcaption></figure>
+  </div>
+  <div class="box box--prop">
+    <p style="margin:0"><b>PROPUESTA — NO OFICIAL.</b> P1 no es una ruta autorizada ni sus puntos son paraderos aprobados. Antes de cualquier uso real se requiere verificación de campo (estado de la vía, pendientes, radios de giro, seguridad) y la evaluación de la autoridad competente.</p>
+  </div>
+</section>
+
+<!-- ============================ 9. ARQUITECTURA ============================ -->
+<section class="dense">
+  <span class="sec-num">09</span>
+  <h2>Arquitectura general del sistema</h2>
+  <p>La aplicación se ejecuta íntegramente en el navegador (sin backend), lo que la hace estable y fácil de publicar. Se organiza en cinco piezas:</p>
+
+  <svg class="diagram" viewBox="0 0 860 300" role="img" aria-label="Arquitectura">
+    <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0b3c5d"/></marker></defs>
+    <g font-family="AH" font-size="12.5" fill="#0f2233">
+      <rect x="10" y="30" width="190" height="96" rx="12" fill="#eef4f8" stroke="#9dbbcf"/>
+      <text x="105" y="58" text-anchor="middle" font-family="SG" font-weight="700">Datos de la red</text>
+      <text x="105" y="80" text-anchor="middle">network.json: rutas,</text>
+      <text x="105" y="97" text-anchor="middle">paraderos, sectores, fuentes</text>
+      <text x="105" y="114" text-anchor="middle" font-size="10.5" fill="#5b6b7a">WikiRoutes · OSM · OSRM</text>
+      <rect x="10" y="160" width="190" height="110" rx="12" fill="#fdf2d8" stroke="#e2be6d"/>
+      <text x="105" y="186" text-anchor="middle" font-family="SG" font-weight="700">Proveedor de datos</text>
+      <text x="105" y="208" text-anchor="middle">SimulationDataProvider</text>
+      <text x="105" y="226" text-anchor="middle" font-size="10.5" fill="#5b6b7a">(hoy: GPS ficticio)</text>
+      <text x="105" y="248" text-anchor="middle" font-style="italic" fill="#5b6b7a">GpsDataProvider</text>
+      <text x="105" y="264" text-anchor="middle" font-size="10.5" fill="#5b6b7a">(futuro, con autorización)</text>
+      <rect x="250" y="70" width="220" height="160" rx="12" fill="#0b3c5d"/>
+      <g fill="#fff"><text x="360" y="98" text-anchor="middle" font-family="SG" font-weight="700">Motor de simulación</text>
+      <text x="360" y="122" text-anchor="middle">Reloj simulado (paso 1 s)</text>
+      <text x="360" y="142" text-anchor="middle">Movimiento sobre geometría</text>
+      <text x="360" y="162" text-anchor="middle">Horarios e intervalos</text>
+      <text x="360" y="182" text-anchor="middle">Cálculo de ETA y demora</text>
+      <text x="360" y="202" text-anchor="middle">Escenarios y eventos</text></g>
+      <rect x="520" y="105" width="130" height="90" rx="12" fill="#2bb3a3"/>
+      <text x="585" y="138" text-anchor="middle" font-family="SG" font-weight="700">Estado</text>
+      <text x="585" y="158" text-anchor="middle" font-family="SG" font-weight="700">central</text>
+      <text x="585" y="178" text-anchor="middle" font-size="10.5">store + sincronización</text>
+      <g>
+        <rect x="700" y="20" width="150" height="50" rx="10" fill="#fff" stroke="#145a7a"/><text x="775" y="50" text-anchor="middle">Mapa en vivo</text>
+        <rect x="700" y="88" width="150" height="50" rx="10" fill="#fff" stroke="#145a7a"/><text x="775" y="118" text-anchor="middle">Rutas y paraderos</text>
+        <rect x="700" y="156" width="150" height="50" rx="10" fill="#fff" stroke="#145a7a"/><text x="775" y="186" text-anchor="middle">Panel electrónico</text>
+        <rect x="700" y="224" width="150" height="50" rx="10" fill="#fff" stroke="#145a7a"/><text x="775" y="254" text-anchor="middle">Centro de control</text>
+      </g>
+      <g fill="none" stroke="#0b3c5d" stroke-width="1.6">
+        <path d="M650 150 C 675 150, 675 45, 698 45" marker-end="url(#arr)"/>
+        <path d="M650 150 C 675 150, 675 113, 698 113" marker-end="url(#arr)"/>
+        <path d="M650 150 C 675 150, 675 181, 698 181" marker-end="url(#arr)"/>
+        <path d="M650 150 C 675 150, 675 249, 698 249" marker-end="url(#arr)"/>
+        <path d="M200 78 C 225 78, 225 120, 248 120" marker-end="url(#arr)"/>
+        <path d="M200 215 C 225 215, 225 180, 248 180" marker-end="url(#arr)"/>
+        <path d="M470 150 L 518 150" marker-end="url(#arr)"/>
+        <path d="M775 276 C 600 300, 470 290, 380 232" stroke="#5b6b7a" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      </g>
+      <text x="600" y="295" text-anchor="middle" font-size="10.5" fill="#5b6b7a">acciones de control: escenarios, pausas, programación</text>
+    </g>
+  </svg>
+  <p class="small muted" style="text-align:center">Figura 5. Arquitectura del prototipo.</p>
+
+  <table>
+    <thead><tr><th>Pieza</th><th>Archivo principal</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr><td>Modelo de datos</td><td><code>src/types.ts</code>, <code>src/data/network.json</code></td><td>Ruta, sentido, paradero, sector y fuente (tipo, URL, fecha de consulta, alcance).</td></tr>
+      <tr><td>Motor de simulación</td><td><code>src/sim/engine.ts</code></td><td>Reloj, movimiento, horarios, ETA, demora, escenarios y bitácora. Independiente de la interfaz.</td></tr>
+      <tr><td>Capa de datos</td><td><code>src/providers/</code></td><td>Interfaz común <code>TransitDataProvider</code>; implementación simulada y esqueleto GPS.</td></tr>
+      <tr><td>Estado central</td><td><code>src/sim/store.ts</code></td><td>Instancia única del motor, bucle de animación, controles y sincronización entre ventanas (BroadcastChannel).</td></tr>
+      <tr><td>Vistas</td><td><code>src/pages/</code>, <code>src/components/</code></td><td>Inicio, mapa, rutas, paraderos, panel, centro de control y «Acerca».</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Modelo de datos (resumen)</h3>
+  <div class="grid2 small">
+    <div class="card"><h4>Ruta</h4>id, código, nombre, origen, destino, tipo (documentada/propuesta), fuente, estado de verificación, sentidos (geometría, paraderos ordenados y sus distancias), horario de inicio y fin, intervalo, velocidad y detención por defecto.</div>
+    <div class="card"><h4>Paradero</h4>id, nombre, latitud, longitud, precisión (documentada / aproximada / propuesta), rutas y sentidos que lo sirven, fuente o justificación.</div>
+    <div class="card"><h4>Vehículo</h4>id, código visible, ruta, sentido, posición, velocidad simulada, estado, próximo paradero, hora programada, ETA, demora, origen del dato (simulación/GPS).</div>
+    <div class="card"><h4>Escenario y fuente</h4>Escenario: nombre, descripción, factores de velocidad, retenciones, retiros. Fuente: nombre, URL, fecha de consulta, tipo (oficial, periodística, colaborativa, cartográfica), alcance y limitaciones.</div>
+  </div>
+</section>
+
+<!-- ============================ 10. FLUJO GPS ============================ -->
+<section>
+  <span class="sec-num">10</span>
+  <h2>Flujo de información: del GPS al pasajero</h2>
+  <p>El flujo es el mismo en el prototipo y en una implementación real; solo cambia el origen de las posiciones.</p>
+  <svg class="diagram" viewBox="0 0 860 250" role="img" aria-label="Flujo GPS a pasajero">
+    <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0b3c5d"/></marker></defs>
+    <g font-family="AH" font-size="12" fill="#0f2233">
+      <g>
+        <rect x="5" y="40" width="150" height="90" rx="12" fill="#fdf2d8" stroke="#e2be6d"/>
+        <text x="80" y="68" text-anchor="middle" font-family="SG" font-weight="700">1. Posición</text>
+        <text x="80" y="90" text-anchor="middle">GPS de la unidad</text>
+        <text x="80" y="110" text-anchor="middle" font-size="10.5" fill="#5b6b7a">hoy: simulada</text>
+      </g>
+      <g>
+        <rect x="180" y="40" width="150" height="90" rx="12" fill="#eef4f8" stroke="#9dbbcf"/>
+        <text x="255" y="68" text-anchor="middle" font-family="SG" font-weight="700">2. Recepción</text>
+        <text x="255" y="90" text-anchor="middle">y normalización</text>
+        <text x="255" y="110" text-anchor="middle" font-size="10.5" fill="#5b6b7a">servidor autorizado</text>
+      </g>
+      <g>
+        <rect x="355" y="40" width="150" height="90" rx="12" fill="#eef4f8" stroke="#9dbbcf"/>
+        <text x="430" y="68" text-anchor="middle" font-family="SG" font-weight="700">3. Ruta y sentido</text>
+        <text x="430" y="90" text-anchor="middle">asociación a la</text>
+        <text x="430" y="108" text-anchor="middle">geometría</text>
+      </g>
+      <g>
+        <rect x="530" y="40" width="150" height="90" rx="12" fill="#0b3c5d"/>
+        <text x="605" y="68" text-anchor="middle" font-family="SG" font-weight="700" fill="#fff">4. Motor ETA</text>
+        <text x="605" y="90" text-anchor="middle" fill="#dbe9f0">llegadas y demoras</text>
+        <text x="605" y="108" text-anchor="middle" fill="#dbe9f0">por paradero</text>
+      </g>
+      <g>
+        <rect x="705" y="40" width="150" height="90" rx="12" fill="#2bb3a3"/>
+        <text x="780" y="68" text-anchor="middle" font-family="SG" font-weight="700" fill="#062a26">5. Pasajero</text>
+        <text x="780" y="90" text-anchor="middle" fill="#062a26">web y panel</text>
+        <text x="780" y="108" text-anchor="middle" fill="#062a26">electrónico</text>
+      </g>
+      <g stroke="#0b3c5d" stroke-width="2" fill="none">
+        <path d="M155 85 H178" marker-end="url(#arr2)"/><path d="M330 85 H353" marker-end="url(#arr2)"/><path d="M505 85 H528" marker-end="url(#arr2)"/><path d="M680 85 H703" marker-end="url(#arr2)"/>
+      </g>
+      <rect x="5" y="160" width="500" height="70" rx="10" fill="#fff" stroke="#c2410c" stroke-dasharray="5 4"/>
+      <text x="255" y="186" text-anchor="middle" font-family="SG" font-weight="700" fill="#c2410c">En el prototipo, pasos 1–3 los realiza el simulador</text>
+      <text x="255" y="208" text-anchor="middle" font-size="11">las posiciones se generan directamente sobre la geometría de la ruta</text>
+      <rect x="530" y="160" width="325" height="70" rx="10" fill="#fff" stroke="#12806b"/>
+      <text x="692" y="186" text-anchor="middle" font-family="SG" font-weight="700" fill="#12806b">Pasos 4–5 ya están implementados</text>
+      <text x="692" y="208" text-anchor="middle" font-size="11">y no cambian al conectar GPS reales</text>
+    </g>
+  </svg>
+  <p class="small muted" style="text-align:center">Figura 6. Flujo de información.</p>
+
+  <h3>Capa de abstracción de datos</h3>
+  <p>Todas las vistas consumen la interfaz <code>TransitDataProvider</code>, que entrega una estructura común de vehículo (<code>VehicleSnapshot</code>: código, ruta, sentido, posición, rumbo, velocidad, estado, próximo paradero, ETA, demora, origen del dato y marca de tiempo) y las próximas llegadas a un paradero.</p>
+  <ul>
+    <li><b><code>SimulationDataProvider</code></b> — implementado: obtiene los datos del motor local.</li>
+    <li><b><code>GpsDataProvider</code></b> — esqueleto documentado, <b>sin conexión</b>: describe cómo recibir posiciones (por ejemplo, en formato GTFS-Realtime «VehiclePositions»), asociarlas a la geometría y reutilizar el mismo cálculo de ETA. No solicita credenciales ni usa datos personales.</li>
+  </ul>
+</section>
+
+<!-- ============================ 11. MOTOR ============================ -->
+<section class="dense">
+  <span class="sec-num">11</span>
+  <h2>Funcionamiento del motor de simulación</h2>
+  <p>El motor (<code>src/sim/engine.ts</code>) es un módulo independiente de la interfaz. Avanza en <b>pasos fijos de 1 segundo simulado</b>: por eso el resultado depende únicamente de la programación, de los eventos registrados y de la hora, y es <b>reproducible</b>.</p>
+
+  <h3>Reloj simulado</h3>
+  <ul>
+    <li>Independiente del reloj del dispositivo; la demostración empieza a las <b>07:00:00</b>.</li>
+    <li>Velocidades 1x, 2x, 5x y 10x; botones para avanzar +1, +5 o +15 minutos y para ir a una hora concreta.</li>
+    <li>Pausar conserva el estado exacto; reiniciar vuelve a las 07:00 y borra los eventos.</li>
+    <li>Al iniciar, el motor «calienta» la jornada desde el inicio del servicio (05:30) para que a las 07:00 los vehículos ya estén distribuidos por las rutas.</li>
+  </ul>
+
+  <h3>Programación de salidas</h3>
+  <p>Cada ruta se recorre como un <b>ciclo</b> (ida + vuelta, o el circuito completo). La unidad <i>k</i> de una flota de <i>N</i> unidades con intervalo <i>h</i> sale del terminal a las <code>inicio + k·h</code> y repite su ciclo cada <code>N·h</code>. Si llega tarde, sale tras una regulación mínima de 60 s y arrastra la demora; en el terminal intermedio (fin de la ida) hay una regulación de 120 s.</p>
+  <table>
+    <thead><tr><th>Ruta</th><th>Servicio</th><th>Intervalo</th><th>Velocidad crucero</th><th>Detención</th><th>Ciclo programado</th><th>Flota</th><th>Salidas/día</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge" style="background:#2B59C3">T21</span></td><td>05:30–21:00</td><td>8 min</td><td>24 km/h</td><td>20 s</td><td>77 min</td><td>10</td><td>117</td></tr>
+      <tr><td><span class="badge" style="background:#A23B9C">T26</span></td><td>05:30–21:00</td><td>10 min</td><td>24 km/h</td><td>20 s</td><td>83 min</td><td>9</td><td>94</td></tr>
+      <tr><td><span class="badge" style="background:#16807A">T28</span></td><td>05:30–21:00</td><td>12 min</td><td>24 km/h</td><td>20 s</td><td>101 min</td><td>9</td><td>78</td></tr>
+      <tr><td><span class="badge" style="background:#C2410C">P1</span></td><td>06:00–20:00</td><td>15 min</td><td>20 km/h</td><td>20 s</td><td>33 min</td><td>3</td><td>57</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Valores por defecto del prototipo: <b>parámetros de simulación, no horarios oficiales</b>. La flota sugerida es ⌈(ciclo + regulación) ÷ intervalo⌉.</p>
+
+  <h3>Movimiento de cada vehículo (cada segundo)</h3>
+  <ol class="steps">
+    <li><b>Velocidad objetivo</b> = velocidad de crucero × factor del escenario × variación reproducible (entre 0,86 y 1,14, distinta cada 350 m y para cada unidad).</li>
+    <li><b>Frenado</b>: a menos de 90 m del paradero la velocidad objetivo baja progresivamente; aceleración y frenado están limitados (1,1 m/s² y ≈ 1,8 m/s²).</li>
+    <li><b>Avance</b>: la distancia recorrida aumenta según la velocidad; la posición geográfica se interpola sobre la polilínea de la calle.</li>
+    <li><b>Detención</b>: al llegar al paradero la unidad se detiene entre 14 y 26 s (variación reproducible) y continúa.</li>
+    <li><b>Fin de sentido o de ciclo</b>: regulación en el terminal y comienzo del sentido inverso, sin saltos de posición.</li>
+  </ol>
+  <p>Entre pasos, la interfaz interpola la posición en cada cuadro de animación para que el movimiento se vea continuo incluso a 1x.</p>
+
+  <div class="box">
+    <h4>Eventos y reproducibilidad</h4>
+    <p style="margin:0">Cambiar de escenario, pausar, reanudar, retirar o activar una unidad genera un <b>evento con su hora simulada</b>. Al modificar la programación, el motor recalcula la jornada desde el inicio con la nueva configuración y reproduce los eventos hasta la hora actual. Una prueba automatizada verifica que dos ejecuciones con los mismos eventos producen exactamente las mismas posiciones.</p>
+  </div>
+</section>
+
+<!-- ============================ 12. ETA ============================ -->
+<section>
+  <span class="sec-num">12</span>
+  <h2>Cálculo de los tiempos estimados de llegada (ETA)</h2>
+  <div class="formula">ETA = tiempo de recorrido restante + tiempo de detenciones previstas</div>
+  <div class="formula">tiempo de recorrido = distancia restante sobre la ruta (m) ÷ velocidad estimada (m/s)</div>
+
+  <svg class="diagram" viewBox="0 0 860 170" role="img" aria-label="Esquema del ETA">
+    <g font-family="AH" font-size="12" fill="#0f2233">
+      <path d="M30 90 H830" stroke="#2B59C3" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="140" cy="90" r="9" fill="#fff" stroke="#0f2233" stroke-width="2.5"/>
+      <circle cx="380" cy="90" r="9" fill="#fff" stroke="#0f2233" stroke-width="2.5"/>
+      <circle cx="560" cy="90" r="9" fill="#fff" stroke="#0f2233" stroke-width="2.5"/>
+      <circle cx="760" cy="90" r="12" fill="#f2b134" stroke="#0b3c5d" stroke-width="3"/>
+      <rect x="215" y="74" width="54" height="32" rx="16" fill="#2B59C3" stroke="#fff" stroke-width="3"/>
+      <text x="242" y="95" text-anchor="middle" fill="#fff" font-family="SG" font-weight="700">T21</text>
+      <text x="380" y="125" text-anchor="middle" font-size="11">detención prevista</text>
+      <text x="560" y="125" text-anchor="middle" font-size="11">detención prevista</text>
+      <text x="760" y="130" text-anchor="middle" font-family="SG" font-weight="700">Paradero consultado</text>
+      <path d="M270 50 H758" stroke="#0b3c5d" stroke-width="1.5" marker-end="url(#arr3)" marker-start="url(#arr3s)"/>
+      <text x="515" y="42" text-anchor="middle">distancia restante medida sobre la geometría de la ruta (no en línea recta)</text>
+      <text x="140" y="125" text-anchor="middle" font-size="11" fill="#5b6b7a">ya pasado</text>
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0b3c5d"/></marker>
+        <marker id="arr3s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 0 5 10 10z" fill="#0b3c5d"/></marker>
+      </defs>
+    </g>
+  </svg>
+
+  <h3>Componentes del cálculo</h3>
+  <ul>
+    <li><b>Distancia restante</b>: diferencia entre la distancia del paradero y la de la unidad, ambas medidas a lo largo del trazado.</li>
+    <li><b>Velocidad estimada</b> = 50 % velocidad programada (ajustada por el escenario) + 50 % velocidad observada suavizada de la unidad (media móvil exponencial de ≈ 90 s, como se haría con datos GPS). Usar una velocidad estable en lugar de la instantánea evita saltos bruscos del ETA.</li>
+    <li><b>Detenciones previstas</b>: tiempo de detención por cada paradero intermedio, más 6 s de frenado y arranque (calibrado con el propio motor) y la regulación en terminales.</li>
+    <li><b>Retenciones</b>: si la unidad está detenida por una incidencia, se suma el tiempo restante.</li>
+    <li><b>Siguiente vuelta</b>: si la unidad ya pasó el paradero, se estima su llegada en el ciclo siguiente (fin de ciclo + regulación + recorrido desde el terminal). El horizonte de consulta es de 2 horas.</li>
+  </ul>
+
+  <h3>Hora programada, hora estimada y demora</h3>
+  <table>
+    <thead><tr><th>Concepto</th><th>Definición en el prototipo</th></tr></thead>
+    <tbody>
+      <tr><td>Hora programada</td><td>Salida programada del ciclo + tiempo programado hasta el paradero (velocidad de crucero, detenciones y regulación).</td></tr>
+      <tr><td>Hora estimada</td><td>Hora simulada actual + ETA.</td></tr>
+      <tr><td>Demora</td><td>Hora estimada − hora programada. Se muestra «A tiempo» si es menor a 1 minuto; la unidad se considera «Retrasada» a partir de 3 minutos.</td></tr>
+    </tbody>
+  </table>
+  <p>En servicio regular, la demora media absoluta de las unidades en ruta es inferior a 90 segundos (prueba automatizada), lo que confirma que el horario programado y el movimiento simulado son coherentes. <b>Una estimación nunca se presenta como garantía de llegada exacta</b>: la interfaz lo recuerda junto a cada tabla de llegadas.</p>
+</section>
+
+<!-- ============================ 13. MÓDULOS ============================ -->
+<section>
+  <span class="sec-num">13</span>
+  <h2>Módulos de la plataforma</h2>
+  <p>Navegación: Inicio · Mapa en vivo · Rutas · Paraderos · Panel electrónico · Centro de control · Acerca del proyecto. La cabecera muestra siempre el reloj simulado y los controles; debajo, el aviso permanente de simulación académica.</p>
+
+  <h3>13.1 Inicio</h3>
+  <p>Nombre y logotipo, explicación breve, indicador «Modo demostración — datos simulados», totales de rutas, paraderos y vehículos activos (en vivo), hora y escenario, próximas llegadas destacadas a la Plaza de Tiabaya, lista de rutas y accesos a los módulos (Figura 1).</p>
+
+  <h3>13.2 Mapa en vivo</h3>
+  <p>Elemento central. Mapa real de Tiabaya y su entorno con Leaflet y OpenStreetMap; rutas de colores; paraderos como marcadores; vehículos como insignias con el código de línea y una flecha de sentido; animación continua; filtros por ruta, sentido y estado; capas de paraderos, sectores de cobertura y límite distrital; leyenda; zoom y desplazamiento. Al pulsar una ruta se resalta y se muestra su ficha con fuente y verificación; al pulsar un paradero, las rutas y próximas llegadas; al pulsar un vehículo, su estado completo.</p>
+  <div class="grid2">
+    <figure><img src="../capturas/06_mapa_vehiculo.jpg" alt="Vehículo seleccionado" /><figcaption><b>Figura 7.</b> Unidad seleccionada: sentido, próximo paradero, hora programada y estimada, demora, velocidad y posición GPS simulada.</figcaption></figure>
+    <figure><img src="../capturas/15_mapa_fuera_de_servicio.jpg" alt="Unidad fuera de servicio" /><figcaption><b>Figura 8.</b> Unidad fuera de servicio (escenario demostrativo): marcador gris con borde rojo.</figcaption></figure>
+  </div>
+</section>
+
+<section class="cont" style="page-break-before:always">
+  <h3>13.3 Consulta de rutas</h3>
+  <p>Listado con búsqueda por código, nombre, destino, sector o paradero. La ficha muestra origen y destino, tipo (documentada/propuesta) con la advertencia correspondiente y enlace a la fuente, longitud, número de paraderos, intervalo y horario simulados, tiempo de ciclo y flota, paraderos en orden por sentido con su tiempo programado desde el terminal, las salidas programadas del día y el botón «Abrir recorrido en el mapa».</p>
+  <figure class="tall"><img src="../capturas/07_rutas_T21.jpg" alt="Consulta de rutas" /><figcaption><b>Figura 9.</b> Ficha de la ruta T21: advertencia de fuente colaborativa, indicadores, paraderos en orden, mapa de la ruta y salidas programadas (dato simulado).</figcaption></figure>
+</section>
+
+<section>
+  <h3>13.4 Consulta de paraderos</h3>
+  <p>Búsqueda y filtro por ruta. Cada paradero muestra nombre, destinos que se pueden tomar (para distinguir paraderos homónimos a cada lado de la vía), precisión de la ubicación y fuente, coordenadas, ubicación en el mapa, rutas y sentidos que pasan, y una tabla de próximas unidades con <b>unidad, tiempo de llegada, hora programada, hora estimada y diferencia</b>.</p>
+  <figure class="tall"><img src="../capturas/08_paradero_plaza_tiabaya.jpg" alt="Consulta de paradero" /><figcaption><b>Figura 10.</b> Paradero «Pardo (Plaza de Tiabaya)»: próximas unidades de T21, T26 y P1 con hora programada, estimada y diferencia.</figcaption></figure>
+</section>
+
+<section>
+  <h3>13.5 Centro de control</h3>
+  <p>Demostración de supervisión, sin autoridad sobre las empresas reales. Incluye: controles del simulador (iniciar, pausar, reanudar, reiniciar, 1x–10x, avanzar el reloj, ir a una hora), selección de escenario, indicadores de la flota (en servicio, en terminal, retrasadas, detenidas, fuera de servicio, demora media), tabla de vehículos con ruta, sentido, estado, próximo paradero, hora programada y estimada, demora, velocidad y posición, y acciones por unidad (pausar/reanudar, retirar/activar, ubicar en el mapa).</p>
+  <figure><img src="../capturas/12_control_vehiculos.jpg" alt="Centro de control: vehículos" /><figcaption><b>Figura 11.</b> Centro de control 10 minutos después de activar el escenario «Retraso»: unidades retrasadas resaltadas en ámbar.</figcaption></figure>
+</section>
+
+<section>
+  <figure><img src="../capturas/13_control_programacion_bitacora.jpg" alt="Programación y bitácora" /><figcaption><b>Figura 12.</b> Programación simulada (inicio, fin, intervalo con atajos de 5, 10 y 15 min, unidades con valor sugerido, velocidad, detención) y bitácora de eventos.</figcaption></figure>
+  <p>El editor de programación calcula el tiempo de ciclo y la flota mínima, advierte cuando la flota es insuficiente para el intervalo elegido y aplica los cambios recalculando la jornada. La programación se guarda en el navegador.</p>
+
+  <h3>13.6 Acerca del proyecto</h3>
+  <p>Problema, propuesta, clasificación de la información (real, documentada, propuesta, simulada), diagrama de arquitectura, explicación del ETA, limitaciones, guion de pruebas, rutas y tabla de fuentes con enlaces y fecha de consulta.</p>
+
+</section>
+
+<section>
+  <h3 style="margin-top:0">13.7 Diseño adaptable</h3>
+  <p>La interfaz se adapta a teléfonos: la navegación se pliega en un menú, el mapa ocupa el ancho de la pantalla y el panel lateral pasa debajo; el panel electrónico conserva la legibilidad.</p>
+  <div class="fig-row">
+    <figure><img src="../capturas/17_movil_inicio.jpg" alt="Inicio en móvil" /><figcaption><b>Figura 13.</b> Inicio (390 px).</figcaption></figure>
+    <figure><img src="../capturas/18_movil_mapa.jpg" alt="Mapa en móvil" /><figcaption><b>Figura 14.</b> Mapa (390 px).</figcaption></figure>
+    <figure><img src="../capturas/19_movil_panel.jpg" alt="Panel en móvil" /><figcaption><b>Figura 15.</b> Panel (390 px).</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============================ 14. PANEL ============================ -->
+<section>
+  <span class="sec-num">14</span>
+  <h2>Funcionamiento del panel electrónico</h2>
+  <p>El panel imita la pantalla de información al pasajero de un paradero: <b>alto contraste</b> (fondo azul noche, dígitos ámbar), tipografía legible a distancia y jerarquía clara. Se puede elegir el paradero en una lista con filtro o desde el mapa («Abrir panel»).</p>
+  <figure><img src="../capturas/09_panel_electronico.jpg" alt="Panel electrónico" /><figcaption><b>Figura 16.</b> Panel del paradero «Pardo (Plaza de Tiabaya)».</figcaption></figure>
+  <div class="grid2">
+    <div>
+      <h4>Contenido</h4>
+      <ul class="small">
+        <li>Nombre del paradero y destinos.</li>
+        <li>Fecha y hora simulada actual.</li>
+        <li>Una fila por línea y destino.</li>
+        <li>Próxima llegada en minutos:segundos; segunda y tercera llegada.</li>
+        <li>Estado: «En camino», «Llegando», «En paradero», «Retraso +N min», «Detenida por incidencia».</li>
+        <li>Mensaje cuando no hay unidades próximas.</li>
+        <li>Cinta de avisos de servicio (incidencias de la bitácora) y recordatorio de simulación.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Modos de presentación</h4>
+      <ul class="small">
+        <li><b>Pantalla completa</b> (API Fullscreen del navegador), con tamaños de letra proporcionales a la pantalla.</li>
+        <li><b>Ventana nueva</b> en modo presentación, sin menús, ideal para un segundo monitor o proyector.</li>
+        <li>La ventana nueva <b>se sincroniza</b> con la principal por <code>BroadcastChannel</code>: recibe la programación, los eventos y la hora, y sigue el reloj de la ventana principal. Así el panel y el mapa muestran los mismos datos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cont" style="page-break-before:always">
+  <figure><img src="../capturas/10_panel_presentacion.jpg" alt="Panel en modo presentación" /><figcaption><b>Figura 17.</b> Modo presentación del paradero «Las Praderas de Tiabaya», compartido por T26 y T28.</figcaption></figure>
+  <figure><img src="../capturas/14_panel_con_retraso.jpg" alt="Panel con retraso" /><figcaption><b>Figura 18.</b> El mismo panel de la Figura 16 con el escenario «Retraso»: estados ámbar y aviso en la cinta inferior.</figcaption></figure>
+</section>
+
+<!-- ============================ 15. ESCENARIOS ============================ -->
+<section>
+  <span class="sec-num">15</span>
+  <h2>Escenarios demostrativos</h2>
+  <p>Los escenarios son <b>demostrativos</b>: no representan un diagnóstico estadístico de la operación real. Se activan desde el centro de control y afectan a todas las vistas.</p>
+  <table>
+    <thead><tr><th style="width:22%">Escenario</th><th>Qué hace el motor</th><th style="width:30%">Qué se observa</th></tr></thead>
+    <tbody>
+      <tr><td><b>Servicio regular</b></td><td>Salidas según el intervalo; velocidad configurada con pequeñas variaciones reproducibles.</td><td>Demoras cercanas a cero; «A tiempo».</td></tr>
+      <tr><td><b>Retraso</b></td><td>T21 y T28 circulan un 30 % más lento (congestión simulada); una unidad de T26 queda detenida 6 minutos (incidencia ficticia).</td><td>ETA y demoras crecen; unidades «Retrasadas»; aviso en el panel.</td></tr>
+      <tr><td><b>Intervalo irregular</b></td><td>Una unidad de T21 y otra de T26 quedan retenidas 1,5 veces su intervalo.</td><td>Hueco mayor entre llegadas y agrupamiento posterior.</td></tr>
+      <tr><td><b>Unidad fuera de servicio</b></td><td>Una unidad de T21 y otra de T28 dejan de operar (avería simulada).</td><td>Desaparecen de las próximas llegadas; marcador gris en el mapa.</td></tr>
+    </tbody>
+  </table>
+  <p>Al cambiar de escenario se eliminan las retenciones y retiros del anterior (las acciones manuales del centro de control se conservan). Las unidades afectadas se eligen de forma determinista entre las que están en circulación.</p>
+  <figure><img src="../capturas/11_control_escenarios.jpg" alt="Selección de escenario" /><figcaption><b>Figura 19.</b> Simulador de operación y selección de escenario en el centro de control.</figcaption></figure>
+</section>
+
+<!-- ============================ 16. TECNOLOGÍAS ============================ -->
+<section>
+  <span class="sec-num">16</span>
+  <h2>Tecnologías utilizadas</h2>
+  <table>
+    <thead><tr><th>Tecnología</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>React 18 + TypeScript 5</td><td>Interfaz por componentes con tipado estricto.</td></tr>
+      <tr><td>Vite 5</td><td>Servidor de desarrollo y compilación para producción.</td></tr>
+      <tr><td>React Router 6</td><td>Navegación entre secciones con direcciones propias (<code>/mapa</code>, <code>/panel/:paradero</code>…).</td></tr>
+      <tr><td>Leaflet 1.9</td><td>Mapa interactivo, capas, marcadores y animación de vehículos.</td></tr>
+      <tr><td>OpenStreetMap</td><td>Teselas del mapa base, límite distrital y geocodificación (Nominatim).</td></tr>
+      <tr><td>OSRM</td><td>Cálculo de los trazados sobre la red vial (preparación de datos, no en tiempo de ejecución).</td></tr>
+      <tr><td>BroadcastChannel</td><td>Sincronización entre la ventana principal y la del panel.</td></tr>
+      <tr><td>Vitest</td><td>Pruebas automatizadas del motor de simulación.</td></tr>
+      <tr><td>Python 3</td><td>Scripts de extracción y preparación de datos GIS (<code>scripts/</code>).</td></tr>
+      <tr><td>Puppeteer + navegador Chromium</td><td>Capturas de pantalla reales y generación de este PDF.</td></tr>
+      <tr><td>Atkinson Hyperlegible, Space Grotesk, JetBrains Mono</td><td>Tipografías de alta legibilidad (la primera está diseñada para personas con baja visión).</td></tr>
+      <tr><td>Vercel (previsto)</td><td>Publicación del sitio estático con un enlace para compartir.</td></tr>
+    </tbody>
+  </table>
+  <h3>Estructura del código</h3>
+  <div class="formula" style="white-space:pre; font-size:8.6pt; line-height:1.5">src/
+  data/network.json      ← rutas, paraderos, sectores y fuentes (generado)
+  sim/engine.ts          ← motor de simulación y ETA
+  sim/scenarios.ts       ← escenarios demostrativos
+  sim/store.ts           ← estado central, reloj y sincronización
+  providers/             ← SimulationDataProvider · GpsDataProvider
+  components/            ← mapa, controles, insignias, tablas
+  pages/                 ← Inicio, Mapa, Rutas, Paraderos, Panel, Control, Acerca
+scripts/                 ← extracción WikiRoutes, OSRM, red, capturas, PDF
+docs/                    ← informe, capturas, pitch, guion</div>
+</section>
+
+<!-- ============================ 17. PRUEBAS ============================ -->
+<section>
+  <span class="sec-num">17</span>
+  <h2>Pruebas funcionales realizadas</h2>
+  <p>Se distinguen <b>pruebas funcionales del prototipo</b> (realizadas) de una <b>validación con usuarios reales</b> (no realizada).</p>
+  <h3>Pruebas automatizadas del motor (<code>npm test</code>) — 8 de 8 superadas</h3>
+  <table>
+    <thead><tr><th>Prueba</th><th>Criterio</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Inicio a las 07:00</td><td>Más de 10 unidades en circulación al comenzar.</td><td>Superada</td></tr>
+      <tr><td>Reproducibilidad</td><td>Mismos eventos → mismas posiciones; recalcular la jornada da el mismo estado.</td><td>Superada</td></tr>
+      <tr><td>Movimiento continuo</td><td>Durante 6 horas simuladas, ninguna unidad avanza más de 25 m en 1 s (sin teletransportes, incluidos cambios de sentido y ciclo).</td><td>Superada</td></tr>
+      <tr><td>ETA decreciente</td><td>El ETA de una unidad a la Plaza de Tiabaya disminuye al avanzar el reloj.</td><td>Superada</td></tr>
+      <tr><td>Escenario de retraso</td><td>La demora media de T21 aumenta más de 60 s frente al servicio regular.</td><td>Superada</td></tr>
+      <tr><td>Fuera de servicio</td><td>Las unidades retiradas no aparecen en ninguna llegada de ningún paradero.</td><td>Superada</td></tr>
+      <tr><td>Pausar y reanudar</td><td>Una unidad pausada no se mueve; al reanudar continúa desde el mismo punto.</td><td>Superada</td></tr>
+      <tr><td>Coherencia del horario</td><td>En servicio regular, la demora media absoluta es menor a 90 s.</td><td>Superada</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Guion de pruebas en el navegador</h3>
+  <table>
+    <thead><tr><th>#</th><th>Prueba (sección 12 de la especificación)</th><th>Evidencia</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>El mapa carga y muestra el área de Tiabaya y su entorno.</td><td>Figuras 2–3</td></tr>
+      <tr><td>2</td><td>Se pueden activar y desactivar rutas.</td><td>Casillas del panel lateral del mapa (comprobado)</td></tr>
+      <tr><td>3</td><td>Al seleccionar un paradero aparecen sus rutas y llegadas.</td><td>Figuras 3 y 10</td></tr>
+      <tr><td>4</td><td>Los vehículos se desplazan por sus recorridos.</td><td>Comprobado a 1x y 10x; prueba automatizada</td></tr>
+      <tr><td>5</td><td>Los ETA cambian al avanzar la simulación.</td><td>Prueba automatizada; panel con cuenta regresiva</td></tr>
+      <tr><td>6</td><td>El panel refleja los mismos datos que el mapa.</td><td>Misma fuente de datos; comprobado en dos ventanas sincronizadas</td></tr>
+      <tr><td>7</td><td>El escenario de retraso modifica los ETA.</td><td>Figuras 11 y 18</td></tr>
+      <tr><td>8</td><td>Pausar y reanudar conserva el estado.</td><td>Prueba automatizada; comprobado en la interfaz</td></tr>
+      <tr><td>9</td><td>Funciona en pantallas pequeñas.</td><td>Figuras 13–15 (390 px)</td></tr>
+    </tbody>
+  </table>
+  <div class="box box--warn"><p style="margin:0"><b>No se ha realizado validación con pasajeros reales.</b> Las pruebas verifican que el prototipo funciona como se diseñó; no demuestran todavía su utilidad percibida ni su impacto en los tiempos de espera.</p></div>
+</section>
+
+<!-- ============================ 18. IMPACTO ============================ -->
+<section>
+  <span class="sec-num">18</span>
+  <h2>Beneficios e impacto potencial</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Para pasajeros</h4>
+      <ul class="small">
+        <li>Menor incertidumbre durante la espera.</li>
+        <li>Mejor planificación de los desplazamientos.</li>
+        <li>Información más clara sobre rutas, sentidos y destinos.</li>
+        <li>Posibilidad de comparar próximas llegadas de varias líneas.</li>
+        <li>Acceso a la información sin teléfono, gracias a paneles físicos en una futura implementación.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Para operadores y autoridades</h4>
+      <ul class="small">
+        <li>Visualización centralizada de la operación.</li>
+        <li>Comparación entre horarios programados y tiempos estimados.</li>
+        <li>Identificación de intervalos irregulares.</li>
+        <li>Información para estudiar mejoras de cobertura (p. ej., corredores como P1).</li>
+        <li>Base conceptual para una futura supervisión del servicio.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Objetivos de Desarrollo Sostenible relacionados</h3>
+  <table>
+    <thead><tr><th>ODS</th><th>Posible contribución</th></tr></thead>
+    <tbody>
+      <tr><td>ODS 11 · Ciudades y comunidades sostenibles</td><td>Movilidad urbana y acceso a un transporte más predecible.</td></tr>
+      <tr><td>ODS 9 · Industria, innovación e infraestructura</td><td>Uso de tecnología y sistemas de información en el transporte.</td></tr>
+      <tr><td>ODS 10 · Reducción de las desigualdades</td><td>Acceso a información y estudio de la cobertura de sectores periféricos.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">El prototipo, por sí solo, no logra estos objetivos: contribuye potencialmente a sus metas si se implementa y evalúa.</p>
+</section>
+
+<!-- ============================ 19. LIMITACIONES ============================ -->
+<section>
+  <span class="sec-num">19</span>
+  <h2>Limitaciones del prototipo</h2>
+  <table>
+    <thead><tr><th style="width:30%">Limitación</th><th>Detalle y alternativa</th></tr></thead>
+    <tbody>
+      <tr><td>Sin GPS reales</td><td>Todas las posiciones son simuladas. Alternativa: <code>GpsDataProvider</code> con autorización (sección 20).</td></tr>
+      <tr><td>Recorridos de fuente colaborativa</td><td>No se encontró en línea un padrón oficial con geometría vigente. Requiere confirmación de la MPA.</td></tr>
+      <tr><td>Trazado calculado</td><td>OSRM elige el camino más corto entre paraderos; puede no coincidir con las calles que usan las unidades. Alternativa: digitalizar el recorrido con un GPS en campo.</td></tr>
+      <tr><td>Ubicación de paraderos</td><td>Coordenadas publicadas por la fuente, no verificadas en campo; no constituyen paraderos autorizados.</td></tr>
+      <tr><td>Ruta P1</td><td>Propuesta académica no verificada en campo ni evaluada por la autoridad.</td></tr>
+      <tr><td>Sector «Las Peñas»</td><td>Correspondencia con «Virgen de las Peñas» (OSM) pendiente de confirmar.</td></tr>
+      <tr><td>Modelo de tránsito simplificado</td><td>No modela semáforos, congestión real, demanda de pasajeros ni capacidad de las unidades.</td></tr>
+      <tr><td>Persistencia local</td><td>La programación se guarda en el navegador; los eventos duran lo que la sesión. Sin backend.</td></tr>
+      <tr><td>Sin validación con usuarios</td><td>Pendiente: encuestas, observación de esperas y entrevistas.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 20. GPS REAL ============================ -->
+<section>
+  <span class="sec-num">20</span>
+  <h2>Requisitos para una futura conexión a GPS reales</h2>
+  <p>La propuesta supone que, en una etapa posterior, las empresas o autoridades podrían autorizar el acceso a la ubicación GPS de las unidades. <b>No se afirma que la Municipalidad, el Ministerio o las empresas hayan aceptado implementar o financiar el proyecto.</b></p>
+  <h3>Flujo futuro</h3>
+  <ol class="steps">
+    <li>Los dispositivos GPS de los vehículos transmiten sus posiciones.</li>
+    <li>Un servidor autorizado recibe y normaliza los datos.</li>
+    <li>El sistema identifica la ruta y el sentido de cada vehículo.</li>
+    <li>El motor calcula los tiempos estimados de llegada.</li>
+    <li>La plataforma web y los paneles electrónicos consultan la información actualizada.</li>
+  </ol>
+  <h3>Requisitos previos</h3>
+  <table>
+    <thead><tr><th style="width:30%">Ámbito</th><th>Requisito</th></tr></thead>
+    <tbody>
+      <tr><td>Institucional</td><td>Autorización de las empresas y entidades competentes; acuerdo de responsabilidades de operación y mantenimiento; revisión de la normativa y competencias.</td></tr>
+      <tr><td>Datos</td><td>Verificar disponibilidad, frecuencia y formato de los datos GPS; definir estándares de actualización y calidad; formato abierto recomendado (GTFS estático + GTFS-Realtime).</td></tr>
+      <tr><td>Técnico</td><td>Servidor de recepción; asociación posición–ruta («map matching»); reemplazar <code>SimulationDataProvider</code> por <code>GpsDataProvider</code>; seguridad y protección de datos.</td></tr>
+      <tr><td>Paneles</td><td>Conectividad, energía, instalación, protección frente a intemperie y vandalismo, accesibilidad.</td></tr>
+      <tr><td>Piloto</td><td>Empezar con una ruta y pocos paraderos, medir y ajustar antes de ampliar.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 21. CONCLUSIONES ============================ -->
+<section class="cont">
+  <span class="sec-num">21</span>
+  <h2>Conclusiones</h2>
+  <ul>
+    <li>El prototipo demuestra de principio a fin la experiencia propuesta: un pasajero de Tiabaya consulta un paradero, ve qué líneas pasan y cuánto falta para la siguiente unidad, en la web o en un panel electrónico.</li>
+    <li>Un único motor de simulación, reproducible y probado, alimenta mapa, consultas, panel y centro de control, de modo que todas las vistas cuentan la misma historia.</li>
+    <li>La información se clasifica con transparencia: cartografía real, rutas documentadas por confirmar, una ruta propuesta no oficial y datos de operación simulados.</li>
+    <li>La arquitectura permite sustituir el simulador por datos GPS reales sin rehacer la interfaz, siempre que exista autorización.</li>
+    <li>Los siguientes pasos son confirmar los recorridos con la autoridad, verificar paraderos en campo, validar el problema y la solución con usuarios y plantear un piloto en una ruta.</li>
+  </ul>
+</section>
+
+<!-- ============================ 22. FUENTES ============================ -->
+<section>
+  <span class="sec-num">22</span>
+  <h2>Fuentes y referencias</h2>
+  <p class="small muted">Fecha de consulta de todas las fuentes en línea: 05/12/2026.</p>
+  <ol class="src">
+    <li>WikiRoutes. <i>Ruta T21, Arequipa (Pueblo Tradicional de Tiabaya – La Merced)</i>. Fuente colaborativa. <a href="https://wikiroutes.info/es/arequipa?routes=65160">https://wikiroutes.info/es/arequipa?routes=65160</a></li>
+    <li>WikiRoutes. <i>Ruta T26, Arequipa (Pampas Nuevas – Gratersa)</i>. Fuente colaborativa. <a href="https://wikiroutes.info/es/arequipa?routes=64701">https://wikiroutes.info/es/arequipa?routes=64701</a></li>
+    <li>WikiRoutes. <i>Ruta T28, Arequipa (Congata – La Merced)</i>. Fuente colaborativa. <a href="https://wikiroutes.info/es/arequipa?routes=64741">https://wikiroutes.info/es/arequipa?routes=64741</a></li>
+    <li>Diario El Pueblo (12/08/2024). <i>Tiabaya demanda mayor participación ante falta de transporte en su jurisdicción</i>. Fuente periodística. <a href="https://diarioelpueblo.com.pe/2024/08/12/tiabaya-demanda-mayor-participacion-ante-falta-de-transporte-en-su-jurisdiccion/">https://diarioelpueblo.com.pe/2024/08/12/tiabaya-demanda-mayor-participacion-ante-falta-de-transporte-en-su-jurisdiccion/</a></li>
+    <li>Municipalidad Provincial de Arequipa (02/08/2023). <i>Acuerdo de Concejo N.° 044-2023-MPA</i> (convenio con la Municipalidad Distrital de Tiabaya en fiscalización del transporte). Fuente oficial. <a href="https://www.gob.pe/institucion/muniarequipa/normas-legales/5457321-044-2023-mpa">https://www.gob.pe/institucion/muniarequipa/normas-legales/5457321-044-2023-mpa</a></li>
+    <li>Ministerio de Transportes y Comunicaciones. <i>Mapas de rutas departamentales y vecinales</i>. Fuente oficial cartográfica. <a href="https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/mapa-ruta-distrital.html">https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/mapa-ruta-distrital.html</a></li>
+    <li>Ministerio de Transportes y Comunicaciones. <i>Mapa vial AR-115: Emp. PE-34 A (Dv. Tiabaya)–Tiabaya–Sachaca–Emp. PE-34 C</i>. <a href="https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/Mapas%20RVD/Arequipa/AR-115.pdf">https://portal.mtc.gob.pe/transportes/caminos/normas_carreteras/Mapas%20RVD/Arequipa/AR-115.pdf</a></li>
+    <li>OpenStreetMap y colaboradores. Cartografía base (ODbL) y servicio de geocodificación Nominatim. <a href="https://www.openstreetmap.org/">https://www.openstreetmap.org/</a> · <a href="https://nominatim.openstreetmap.org/">https://nominatim.openstreetmap.org/</a></li>
+    <li>Project OSRM. <i>Open Source Routing Machine</i>, servicio público de enrutamiento. <a href="https://project-osrm.org/">https://project-osrm.org/</a></li>
+    <li>SmartBus. <i>Rutas de transporte público de Arequipa</i>. Referencia complementaria (no usada como fuente de datos). <a href="https://smartbus.app/pe/arequipa">https://smartbus.app/pe/arequipa</a></li>
+    <li>Municipalidad Distrital de Uchumayo. <i>Trabajando juntos por un transporte más eficiente y seguro</i>. Contexto sobre Congata. <a href="https://muniuchumayo.gob.pe/trabajando-juntos-por-un-transporte-mas-eficiente-y-seguro/">https://muniuchumayo.gob.pe/trabajando-juntos-por-un-transporte-mas-eficiente-y-seguro/</a></li>
+    <li>Leaflet. Biblioteca de mapas interactivos. <a href="https://leafletjs.com/">https://leafletjs.com/</a></li>
+    <li>Google Transit / MobilityData. <i>GTFS y GTFS-Realtime</i>, especificaciones abiertas de datos de transporte. <a href="https://gtfs.org/">https://gtfs.org/</a></li>
+    <li>Naciones Unidas. <i>Objetivos de Desarrollo Sostenible</i>. <a href="https://www.un.org/sustainabledevelopment/es/">https://www.un.org/sustainabledevelopment/es/</a></li>
+  </ol>
+  <p class="small muted">Nota: las fichas de WikiRoutes no sustituyen una resolución ni un padrón oficial de la Municipalidad Provincial de Arequipa. Las cifras de Diario El Pueblo corresponden a lo publicado en 2024.</p>
+</section>
+
+<!-- ============================ ANEXO A ============================ -->
+<section>
+  <span class="sec-num">ANEXO A</span>
+  <h2>Guía breve de demostración</h2>
+  <h3>Cómo iniciar el proyecto</h3>
+  <div class="formula" style="white-space:pre">npm install
+npm run dev        # abre http://localhost:5173</div>
+  <p class="small">O bien abrir el enlace publicado en Vercel. Requiere Node.js 18 o superior.</p>
+  <h3>Recorrido sugerido (≈ 3 minutos)</h3>
+  <ol class="steps">
+    <li><b>Inicio.</b> Señalar el aviso «Modo demostración — datos simulados» y pulsar <b>Iniciar simulación</b>.</li>
+    <li><b>Mapa en vivo.</b> Mostrar las rutas, la leyenda y las combis moviéndose. Subir la velocidad a <b>10x</b> con los botones de la cabecera.</li>
+    <li><b>Seleccionar una ruta.</b> Pulsar «Resaltar» junto a T26 (o pulsar la línea en el mapa): se resalta y aparece su ficha con la fuente.</li>
+    <li><b>Seleccionar un paradero.</b> Pulsar el marcador de la Plaza de Tiabaya: aparecen las líneas, el destino y cuánto falta.</li>
+    <li><b>Panel electrónico.</b> Pulsar «Abrir panel» y luego <b>Pantalla completa</b> (o «Abrir en ventana nueva» para un segundo monitor).</li>
+    <li><b>Activar un retraso.</b> En <b>Centro de control</b>, elegir el escenario «Retraso» y pulsar «+5 min»: las demoras aumentan en la tabla y en el panel.</li>
+    <li><b>Fuera de servicio.</b> Elegir «Unidad fuera de servicio» o pulsar «Retirar» en una unidad: desaparece de las próximas llegadas.</li>
+    <li><b>Programación.</b> Cambiar el intervalo de T21 a 5 minutos y pulsar «Aplicar y recalcular».</li>
+  </ol>
+  <h3>Qué explicar ante el profesor</h3>
+  <ul>
+    <li>El problema: la espera sin información, con la evidencia periodística de 2024 presentada como tal.</li>
+    <li>La idea: información al pasajero inspirada en el Metro de Madrid, adaptada a las combis de Tiabaya.</li>
+    <li>Qué es real (cartografía), qué es documentado (rutas WikiRoutes por confirmar), qué es propuesto (P1) y qué es simulado (vehículos, horarios, ETA).</li>
+    <li>Cómo se calcula el ETA: distancia restante sobre la calle ÷ velocidad estimada + detenciones.</li>
+    <li>Que todas las vistas usan el mismo motor y que el simulador puede sustituirse por GPS reales con autorización.</li>
+  </ul>
+</section>
+
+<!-- ============================ ANEXO B ============================ -->
+<section>
+  <span class="sec-num">ANEXO B</span>
+  <h2>Estructura del pitch (máximo 5 minutos)</h2>
+  <div class="box box--warn">
+    <p style="margin:0"><b>Nota sobre el número de diapositivas.</b> El documento de estructura del Pitch de Innovación – ABP menciona siete apartados y recomienda un máximo de siete diapositivas. En el audio se mencionó una posible indicación posterior de ocho diapositivas. Esta propuesta usa <b>siete</b> y no asume que el límite de ocho reemplace al documento sin confirmación del docente. Los títulos deben alinearse con los nombres exactos de los apartados del documento ABP, que no se adjuntó a este trabajo.</p>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>Diapositiva</th><th>Contenido clave</th><th>Tiempo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Problema</td><td>La espera incierta (10–25 min según el testimonio). Nota de El Pueblo (2024) presentada como dato periodístico.</td><td>40 s</td></tr>
+      <tr><td>2</td><td>A quién afecta</td><td>Residentes, estudiantes, trabajadores, adultos mayores, visitantes; sectores con cobertura señalada.</td><td>30 s</td></tr>
+      <tr><td>3</td><td>Solución</td><td>Tiabaya en Ruta: planificación + monitoreo + información; inspiración Metro de Madrid (sin construir un metro).</td><td>40 s</td></tr>
+      <tr><td>4</td><td>Prototipo en vivo</td><td>Demostración: mapa, paradero, ETA, panel electrónico (figuras 3 y 16).</td><td>80 s</td></tr>
+      <tr><td>5</td><td>Cómo funciona</td><td>Arquitectura, motor de simulación, fórmula del ETA, capa GPS futura.</td><td>40 s</td></tr>
+      <tr><td>6</td><td>Impacto y viabilidad</td><td>Beneficios, ODS 11/9/10, requisitos para GPS reales, piloto en una ruta.</td><td>40 s</td></tr>
+      <tr><td>7</td><td>Cierre</td><td>Limitaciones honestas, próximos pasos y frase de valor.</td><td>30 s</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Total aproximado: 5 minutos. El detalle por diapositiva está en <code>docs/presentacion_pitch.md</code>.</p>
+</section>
+
+<!-- ============================ ANEXO C ============================ -->
+<section>
+  <span class="sec-num">ANEXO C</span>
+  <h2>Guion de video o audio (1 a 1,5 minutos)</h2>
+  <div class="card" style="font-size:10.6pt; line-height:1.6">
+    <p>¿Cuánto tiempo has esperado una combi en Tiabaya sin saber si vendrá en dos minutos o en veinte? Para muchos vecinos, esa incertidumbre es parte del día: no se puede planificar el viaje y se pierde tiempo.</p>
+    <p>Te presentamos <b>Tiabaya en Ruta</b>, un sistema inteligente de información y monitoreo del transporte público. La idea se inspira en cómo informa a sus pasajeros una red como el Metro de Madrid: mapas claros de cada línea, paraderos identificados y pantallas que dicen cuánto falta para el siguiente vehículo. No queremos construir un metro: queremos llevar esa misma claridad a las combis y buses de Tiabaya.</p>
+    <p>El sistema une tres piezas: la planificación de rutas y horarios, el monitoreo de cada unidad mediante GPS, y la información al pasajero, en la web y en paneles electrónicos en los paraderos.</p>
+    <p>Hoy no estamos conectados a GPS reales: hemos construido una simulación web que lo demuestra. En el mapa de Tiabaya ves las rutas, los paraderos y las combis moviéndose por las calles. Eliges tu paradero y sabes qué línea llega, hacia dónde va y en cuántos minutos. Si una unidad se retrasa, el sistema lo refleja al instante.</p>
+    <p>El prototipo está preparado para que, con autorización de las empresas y autoridades, el simulador se reemplace por datos GPS reales.</p>
+    <p><b>Tiabaya en Ruta: que esperar el transporte deje de ser una incertidumbre. Conoce tu ruta y cuánto falta para que llegue.</b></p>
+  </div>
+  <p class="small muted">Duración estimada en lectura natural: entre 70 y 85 segundos. No incluye resultados de encuestas ni afirma conexión con GPS reales.</p>
+</section>
+
+</body>
+</html>

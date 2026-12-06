@@ -1,0 +1,1274 @@
+{
+ "65160": [
+  {
+   "title": "Pueblo Tradicional de Tiabaya — La Merced",
+   "stops": [
+    {
+     "wid": "1246515",
+     "name": "Pueblo Tradicional de Tiabaya",
+     "lat": -16.4509034,
+     "lng": -71.5902808
+    },
+    {
+     "wid": "1237914",
+     "name": "Los Perales",
+     "lat": -16.4491047,
+     "lng": -71.5898302
+    },
+    {
+     "wid": "1669695",
+     "name": "Prolongación Miguel Grau",
+     "lat": -16.4478704,
+     "lng": -71.5891966
+    },
+    {
+     "wid": "1246516",
+     "name": "I.E. Francisco Mostajo",
+     "lat": -16.4459787,
+     "lng": -71.5877634
+    },
+    {
+     "wid": "1246520",
+     "name": "Entrada a PP. JJ. 8 de Diciembre",
+     "lat": -16.440097,
+     "lng": -71.5852935
+    },
+    {
+     "wid": "1669697",
+     "name": "Cementerio Tío Chico",
+     "lat": -16.4375162,
+     "lng": -71.586678
+    },
+    {
+     "wid": "1246528",
+     "name": "Tío Chico",
+     "lat": -16.4344815,
+     "lng": -71.5872358
+    },
+    {
+     "wid": "1246538",
+     "name": "Pueblo Tradicional de Tío Chico",
+     "lat": -16.4313446,
+     "lng": -71.587617
+    },
+    {
+     "wid": "1246539",
+     "name": "Sánchez Cerro",
+     "lat": -16.4250761,
+     "lng": -71.5874919
+    },
+    {
+     "wid": "1246540",
+     "name": "Alto de Amados",
+     "lat": -16.4230615,
+     "lng": -71.5872555
+    },
+    {
+     "wid": "1645710",
+     "name": "Duraznos",
+     "lat": -16.4193425,
+     "lng": -71.5850553
+    },
+    {
+     "wid": "1245247",
+     "name": "Internacional",
+     "lat": -16.4168556,
+     "lng": -71.5827273
+    },
+    {
+     "wid": "1245250",
+     "name": "Francisco Bolognesi",
+     "lat": -16.4159511,
+     "lng": -71.5819562
+    },
+    {
+     "wid": "1245256",
+     "name": "Huaranguillo",
+     "lat": -16.4149584,
+     "lng": -71.578983
+    },
+    {
+     "wid": "1245258",
+     "name": "Wander's",
+     "lat": -16.4142455,
+     "lng": -71.5779087
+    },
+    {
+     "wid": "1245260",
+     "name": "Mariano Melgar",
+     "lat": -16.4123957,
+     "lng": -71.5741855
+    },
+    {
+     "wid": "1645714",
+     "name": "Centro de Salud Pampa de Camarones",
+     "lat": -16.4113304,
+     "lng": -71.5723765
+    },
+    {
+     "wid": "1240792",
+     "name": "Plaza Pampa de Camarones",
+     "lat": -16.4107839,
+     "lng": -71.570395
+    },
+    {
+     "wid": "1240793",
+     "name": "Unión",
+     "lat": -16.4096021,
+     "lng": -71.5663972
+    },
+    {
+     "wid": "1240794",
+     "name": "Villa El Prado",
+     "lat": -16.4077578,
+     "lng": -71.5643781
+    },
+    {
+     "wid": "1669700",
+     "name": "Óvalo de Pampa de Camarones",
+     "lat": -16.4067583,
+     "lng": -71.5635949
+    },
+    {
+     "wid": "1240795",
+     "name": "Fernandini",
+     "lat": -16.4091459,
+     "lng": -71.5591214
+    },
+    {
+     "wid": "1635976",
+     "name": "Puente San Isidro",
+     "lat": -16.4178093,
+     "lng": -71.5493819
+    },
+    {
+     "wid": "1622515",
+     "name": "San Isidro",
+     "lat": -16.4162777,
+     "lng": -71.5485858
+    },
+    {
+     "wid": "1233079",
+     "name": "Martinetti",
+     "lat": -16.4128135,
+     "lng": -71.5456544
+    },
+    {
+     "wid": "1622516",
+     "name": "Palacio Metropolitano de Bellas Artes",
+     "lat": -16.4085568,
+     "lng": -71.5421346
+    },
+    {
+     "wid": "1233087",
+     "name": "La Merced",
+     "lat": -16.4059293,
+     "lng": -71.5401786
+    }
+   ]
+  },
+  {
+   "title": "La Merced — Pueblo Tradicional de Tiabaya",
+   "stops": [
+    {
+     "wid": "1233087",
+     "name": "La Merced",
+     "lat": -16.4059293,
+     "lng": -71.5401786
+    },
+    {
+     "wid": "1233092",
+     "name": "Álvarez Thomas",
+     "lat": -16.4066603,
+     "lng": -71.5395147
+    },
+    {
+     "wid": "1233094",
+     "name": "UTP",
+     "lat": -16.4084801,
+     "lng": -71.5410983
+    },
+    {
+     "wid": "1622517",
+     "name": "Palacio Metropolitano de Bellas Artes",
+     "lat": -16.4084972,
+     "lng": -71.5419559
+    },
+    {
+     "wid": "1622518",
+     "name": "Martinetti",
+     "lat": -16.4125353,
+     "lng": -71.5455941
+    },
+    {
+     "wid": "1233098",
+     "name": "San Isidro",
+     "lat": -16.4167056,
+     "lng": -71.5491271
+    },
+    {
+     "wid": "1669701",
+     "name": "Planta de Cervezas Backus",
+     "lat": -16.4100801,
+     "lng": -71.5574339
+    },
+    {
+     "wid": "1669702",
+     "name": "Taboada (Óvalo de Pampa de Camarones)",
+     "lat": -16.4063925,
+     "lng": -71.5630065
+    },
+    {
+     "wid": "1240812",
+     "name": "Villa El Prado",
+     "lat": -16.4083647,
+     "lng": -71.5649716
+    },
+    {
+     "wid": "1240814",
+     "name": "Brasil",
+     "lat": -16.4093935,
+     "lng": -71.5660084
+    },
+    {
+     "wid": "1670237",
+     "name": "Madre de Dios",
+     "lat": -16.4099756,
+     "lng": -71.5679734
+    },
+    {
+     "wid": "1245295",
+     "name": "Plaza Pampa de Camarones",
+     "lat": -16.4108511,
+     "lng": -71.5707173
+    },
+    {
+     "wid": "1645711",
+     "name": "Centro de Salud Pampa de Camarones",
+     "lat": -16.4111658,
+     "lng": -71.5723121
+    },
+    {
+     "wid": "1245296",
+     "name": "Mariano Melgar",
+     "lat": -16.4124112,
+     "lng": -71.574359
+    },
+    {
+     "wid": "1245297",
+     "name": "Wander's",
+     "lat": -16.4140809,
+     "lng": -71.5777709
+    },
+    {
+     "wid": "1245298",
+     "name": "Huaranguillo",
+     "lat": -16.4148509,
+     "lng": -71.5788523
+    },
+    {
+     "wid": "1245299",
+     "name": "15 de Agosto",
+     "lat": -16.4156642,
+     "lng": -71.5817829
+    },
+    {
+     "wid": "1245300",
+     "name": "2 de Mayo",
+     "lat": -16.4165972,
+     "lng": -71.5824998
+    },
+    {
+     "wid": "1645712",
+     "name": "Duraznos",
+     "lat": -16.4191831,
+     "lng": -71.5850607
+    },
+    {
+     "wid": "1246551",
+     "name": "Alto de Amados",
+     "lat": -16.422548,
+     "lng": -71.5871131
+    },
+    {
+     "wid": "1246552",
+     "name": "Sánchez Cerro",
+     "lat": -16.4248381,
+     "lng": -71.5875004
+    },
+    {
+     "wid": "1246553",
+     "name": "Pueblo Tradicional de Tío Chico",
+     "lat": -16.4312714,
+     "lng": -71.5876667
+    },
+    {
+     "wid": "1246554",
+     "name": "Tío Chico",
+     "lat": -16.434342,
+     "lng": -71.587355
+    },
+    {
+     "wid": "1670238",
+     "name": "Cementerio de Tío Chico",
+     "lat": -16.4372563,
+     "lng": -71.5868604
+    },
+    {
+     "wid": "1246555",
+     "name": "Entrada a PP. JJ. 8 de Diciembre",
+     "lat": -16.4399012,
+     "lng": -71.5853166
+    },
+    {
+     "wid": "1246556",
+     "name": "I.E. Francisco Mostajo",
+     "lat": -16.445823,
+     "lng": -71.5877411
+    },
+    {
+     "wid": "1246557",
+     "name": "Prolongación Miguel Grau",
+     "lat": -16.447689,
+     "lng": -71.589183
+    },
+    {
+     "wid": "1670239",
+     "name": "Avenida Arequipa",
+     "lat": -16.4490085,
+     "lng": -71.5899557
+    },
+    {
+     "wid": "1237915",
+     "name": "Canseco",
+     "lat": -16.4484976,
+     "lng": -71.5914932
+    },
+    {
+     "wid": "1246558",
+     "name": "Francisco Bolognesi",
+     "lat": -16.4496527,
+     "lng": -71.5921526
+    },
+    {
+     "wid": "1647620",
+     "name": "Pardo (Plaza de Tiabaya)",
+     "lat": -16.4510861,
+     "lng": -71.592375
+    },
+    {
+     "wid": "1647621",
+     "name": "Arica",
+     "lat": -16.4512636,
+     "lng": -71.5905699
+    },
+    {
+     "wid": "1246515",
+     "name": "Pueblo Tradicional de Tiabaya",
+     "lat": -16.4509034,
+     "lng": -71.5902808
+    }
+   ]
+  }
+ ],
+ "64701": [
+  {
+   "title": "Terminal Megabus AQP S.A.C. (Pampas Nuevas) — Gratersa",
+   "stops": [
+    {
+     "wid": "1237891",
+     "name": "Terminal Megabus AQP S.A.C. (Pampas Nuevas)",
+     "lat": -16.4272348,
+     "lng": -71.6067885
+    },
+    {
+     "wid": "1647613",
+     "name": "Estadio Micaela Bastidas",
+     "lat": -16.429405,
+     "lng": -71.6022901
+    },
+    {
+     "wid": "1647614",
+     "name": "Micaela Bastidas (Los Molles)",
+     "lat": -16.4306266,
+     "lng": -71.6013229
+    },
+    {
+     "wid": "1647615",
+     "name": "Parque de Pampas Nuevas",
+     "lat": -16.4322322,
+     "lng": -71.6002741
+    },
+    {
+     "wid": "1647616",
+     "name": "Estadio de Pampas Nuevas",
+     "lat": -16.4335137,
+     "lng": -71.5993
+    },
+    {
+     "wid": "1647617",
+     "name": "Las Dalias",
+     "lat": -16.4352844,
+     "lng": -71.5982931
+    },
+    {
+     "wid": "1237893",
+     "name": "Portal del Triunfo San José de Tiabaya",
+     "lat": -16.4362558,
+     "lng": -71.5975972
+    },
+    {
+     "wid": "1237894",
+     "name": "Plaza San José de Tiabaya",
+     "lat": -16.4379762,
+     "lng": -71.5973951
+    },
+    {
+     "wid": "1237895",
+     "name": "Santa Rita de Tiabaya",
+     "lat": -16.4396854,
+     "lng": -71.5935902
+    },
+    {
+     "wid": "1647618",
+     "name": "Alfonso Ugarte (Santa Rita)",
+     "lat": -16.4399936,
+     "lng": -71.5930429
+    },
+    {
+     "wid": "1237896",
+     "name": "Parque Miguel Grau",
+     "lat": -16.4476723,
+     "lng": -71.5930467
+    },
+    {
+     "wid": "1237897",
+     "name": "Estadio Municipal de Tiabaya",
+     "lat": -16.4504602,
+     "lng": -71.5935045
+    },
+    {
+     "wid": "1647620",
+     "name": "Pardo (Plaza de Tiabaya)",
+     "lat": -16.4510861,
+     "lng": -71.592375
+    },
+    {
+     "wid": "1647621",
+     "name": "Arica",
+     "lat": -16.4512636,
+     "lng": -71.5905699
+    },
+    {
+     "wid": "1647619",
+     "name": "Cruce Antigua Panamericana Sur",
+     "lat": -16.4516262,
+     "lng": -71.5894112
+    },
+    {
+     "wid": "1237898",
+     "name": "Las Praderas de Tiabaya",
+     "lat": -16.449803,
+     "lng": -71.5862906
+    },
+    {
+     "wid": "1237899",
+     "name": "Pedro Paulet Mostajo",
+     "lat": -16.4490396,
+     "lng": -71.5839541
+    },
+    {
+     "wid": "1237900",
+     "name": "Chusicani",
+     "lat": -16.4469601,
+     "lng": -71.5783323
+    },
+    {
+     "wid": "1237903",
+     "name": "Desvío Paisajista",
+     "lat": -16.4433305,
+     "lng": -71.5736967
+    },
+    {
+     "wid": "1237902",
+     "name": "Quequita",
+     "lat": -16.4353428,
+     "lng": -71.568804
+    },
+    {
+     "wid": "1622510",
+     "name": "Arancota",
+     "lat": -16.4329755,
+     "lng": -71.5673259
+    },
+    {
+     "wid": "1237901",
+     "name": "Fernandini",
+     "lat": -16.4315421,
+     "lng": -71.5665066
+    },
+    {
+     "wid": "1622511",
+     "name": "Parque de Tingo",
+     "lat": -16.4326096,
+     "lng": -71.5639002
+    },
+    {
+     "wid": "1237904",
+     "name": "Parroquia Santísima Trinidad de Tingo",
+     "lat": -16.4316942,
+     "lng": -71.5617398
+    },
+    {
+     "wid": "1622512",
+     "name": "Colegio Prescott",
+     "lat": -16.4292172,
+     "lng": -71.5596714
+    },
+    {
+     "wid": "1622513",
+     "name": "I.E. Nuestra Señora de Lourdes",
+     "lat": -16.4280387,
+     "lng": -71.5587106
+    },
+    {
+     "wid": "1233066",
+     "name": "Colegio San José",
+     "lat": -16.4241828,
+     "lng": -71.5555178
+    },
+    {
+     "wid": "1233077",
+     "name": "Ferreyros",
+     "lat": -16.4217706,
+     "lng": -71.5534661
+    },
+    {
+     "wid": "1622514",
+     "name": "Laive",
+     "lat": -16.4186435,
+     "lng": -71.5507123
+    },
+    {
+     "wid": "1237243",
+     "name": "Laive",
+     "lat": -16.4183512,
+     "lng": -71.5490112
+    },
+    {
+     "wid": "1664593",
+     "name": "Cayetano Arenas (Parque Industrial)",
+     "lat": -16.4192429,
+     "lng": -71.5480215
+    },
+    {
+     "wid": "1235105",
+     "name": "Senati",
+     "lat": -16.4203049,
+     "lng": -71.546884
+    },
+    {
+     "wid": "1664594",
+     "name": "Víctor Lira (Parque Industrial)",
+     "lat": -16.4211851,
+     "lng": -71.5458752
+    },
+    {
+     "wid": "1235106",
+     "name": "Terminal Terrestre",
+     "lat": -16.4222056,
+     "lng": -71.5447924
+    },
+    {
+     "wid": "1244007",
+     "name": "Terminal Terrestre",
+     "lat": -16.4221863,
+     "lng": -71.5436959
+    },
+    {
+     "wid": "1237905",
+     "name": "Gratersa",
+     "lat": -16.4215493,
+     "lng": -71.541453
+    }
+   ]
+  },
+  {
+   "title": "Gratersa — Terminal Megabus AQP S.A.C. (Pampas Nuevas)",
+   "stops": [
+    {
+     "wid": "1237905",
+     "name": "Gratersa",
+     "lat": -16.4215493,
+     "lng": -71.541453
+    },
+    {
+     "wid": "1243997",
+     "name": "Gratersa",
+     "lat": -16.4228543,
+     "lng": -71.5424432
+    },
+    {
+     "wid": "1647622",
+     "name": "Aceros Arequipa",
+     "lat": -16.4209916,
+     "lng": -71.5453801
+    },
+    {
+     "wid": "1235111",
+     "name": "Aceros Arequipa",
+     "lat": -16.419954,
+     "lng": -71.5465487
+    },
+    {
+     "wid": "1235112",
+     "name": "Planta Parque Industrial - SEAL",
+     "lat": -16.4182874,
+     "lng": -71.5484005
+    },
+    {
+     "wid": "1647623",
+     "name": "Parra",
+     "lat": -16.4167993,
+     "lng": -71.5492473
+    },
+    {
+     "wid": "1622519",
+     "name": "Laive",
+     "lat": -16.4185166,
+     "lng": -71.5508571
+    },
+    {
+     "wid": "1233099",
+     "name": "Ferreyros - CAT",
+     "lat": -16.421709,
+     "lng": -71.5536208
+    },
+    {
+     "wid": "1233100",
+     "name": "Universidad La Salle",
+     "lat": -16.4240793,
+     "lng": -71.5555994
+    },
+    {
+     "wid": "1233102",
+     "name": "Gloria",
+     "lat": -16.4275267,
+     "lng": -71.5584939
+    },
+    {
+     "wid": "1622520",
+     "name": "Colegio Prescott",
+     "lat": -16.42869,
+     "lng": -71.5595073
+    },
+    {
+     "wid": "1237906",
+     "name": "Parque de Tingo",
+     "lat": -16.4326083,
+     "lng": -71.5637072
+    },
+    {
+     "wid": "1638146",
+     "name": "Puente Tingo",
+     "lat": -16.4312231,
+     "lng": -71.5655116
+    },
+    {
+     "wid": "1237907",
+     "name": "Fernandini",
+     "lat": -16.4315654,
+     "lng": -71.5665942
+    },
+    {
+     "wid": "1622521",
+     "name": "Arancota",
+     "lat": -16.4329162,
+     "lng": -71.5674332
+    },
+    {
+     "wid": "1237908",
+     "name": "Quequita",
+     "lat": -16.4353404,
+     "lng": -71.5688879
+    },
+    {
+     "wid": "1237909",
+     "name": "Desvío Paisajista",
+     "lat": -16.4430854,
+     "lng": -71.5736254
+    },
+    {
+     "wid": "1237910",
+     "name": "Alata",
+     "lat": -16.446684,
+     "lng": -71.5777024
+    },
+    {
+     "wid": "1237911",
+     "name": "Pedro Paulet Mostajo",
+     "lat": -16.448943,
+     "lng": -71.5838888
+    },
+    {
+     "wid": "1237912",
+     "name": "Las Praderas de Tiabaya",
+     "lat": -16.4496969,
+     "lng": -71.5861711
+    },
+    {
+     "wid": "1237913",
+     "name": "Comisaría de Tiabaya",
+     "lat": -16.4495009,
+     "lng": -71.5887466
+    },
+    {
+     "wid": "1237914",
+     "name": "Los Perales",
+     "lat": -16.4491047,
+     "lng": -71.5898302
+    },
+    {
+     "wid": "1237915",
+     "name": "Canseco",
+     "lat": -16.4484976,
+     "lng": -71.5914932
+    },
+    {
+     "wid": "1237916",
+     "name": "Parque Miguel Grau",
+     "lat": -16.4476899,
+     "lng": -71.5927592
+    },
+    {
+     "wid": "1647624",
+     "name": "Alfonso Ugarte (Santa Rita)",
+     "lat": -16.4400909,
+     "lng": -71.5928723
+    },
+    {
+     "wid": "1237917",
+     "name": "Santa Rita de Tiabaya",
+     "lat": -16.4396832,
+     "lng": -71.5934587
+    },
+    {
+     "wid": "1237918",
+     "name": "Plaza San José de Tiabaya",
+     "lat": -16.4379148,
+     "lng": -71.5973159
+    },
+    {
+     "wid": "1237919",
+     "name": "Portal del Triunfo San José de Tiabaya",
+     "lat": -16.4363577,
+     "lng": -71.5974584
+    },
+    {
+     "wid": "1647625",
+     "name": "Las Dalias",
+     "lat": -16.4353025,
+     "lng": -71.5981327
+    },
+    {
+     "wid": "1647626",
+     "name": "Estadio Pampas Nuevas",
+     "lat": -16.4336237,
+     "lng": -71.5990913
+    },
+    {
+     "wid": "1647627",
+     "name": "Parque de Pampas Nuevas",
+     "lat": -16.432237,
+     "lng": -71.6001159
+    },
+    {
+     "wid": "1647628",
+     "name": "Micaela Bastidas (Los Molles)",
+     "lat": -16.4306341,
+     "lng": -71.6011405
+    },
+    {
+     "wid": "1647629",
+     "name": "Estadio de Micaela Bastidas",
+     "lat": -16.4294097,
+     "lng": -71.6021249
+    },
+    {
+     "wid": "1237921",
+     "name": "Terminal Megabus AQP S.A.C. (Pampas Nuevas)",
+     "lat": -16.4271669,
+     "lng": -71.6068669
+    }
+   ]
+  }
+ ],
+ "64741": [
+  {
+   "title": "Terminal Megabus AQP S.A.C. (Congata) — La Merced",
+   "stops": [
+    {
+     "wid": "1621815",
+     "name": "Terminal Megabus AQP S.A.C. (Congata)",
+     "lat": -16.4455964,
+     "lng": -71.6221556
+    },
+    {
+     "wid": "1240107",
+     "name": "Juan El Bueno",
+     "lat": -16.4439337,
+     "lng": -71.6239949
+    },
+    {
+     "wid": "1240108",
+     "name": "Parque 2 Región Sierra",
+     "lat": -16.4422647,
+     "lng": -71.6249643
+    },
+    {
+     "wid": "1621816",
+     "name": "Álvarez Thomas (Sector 1)",
+     "lat": -16.4412632,
+     "lng": -71.6235268
+    },
+    {
+     "wid": "1621817",
+     "name": "Álvarez Thomas, Mz. V",
+     "lat": -16.442044,
+     "lng": -71.6229737
+    },
+    {
+     "wid": "1621818",
+     "name": "Álvarez Thomas, Mz. LL",
+     "lat": -16.4433136,
+     "lng": -71.6221937
+    },
+    {
+     "wid": "1240068",
+     "name": "I.E. Alma Mater de Congata",
+     "lat": -16.4447277,
+     "lng": -71.621281
+    },
+    {
+     "wid": "1240069",
+     "name": "Estadio Municipal Segundo Calderón Chávez",
+     "lat": -16.4465471,
+     "lng": -71.6193113
+    },
+    {
+     "wid": "1240070",
+     "name": "Plaza de Álvarez Thomas",
+     "lat": -16.4476795,
+     "lng": -71.6179815
+    },
+    {
+     "wid": "1621819",
+     "name": "Pan de Azúcar",
+     "lat": -16.4491875,
+     "lng": -71.6163325
+    },
+    {
+     "wid": "1240071",
+     "name": "Camino a Patio de Bombas",
+     "lat": -16.450229,
+     "lng": -71.6138948
+    },
+    {
+     "wid": "1621820",
+     "name": "Plaza Principal Cerro Verde",
+     "lat": -16.4508262,
+     "lng": -71.6140392
+    },
+    {
+     "wid": "1621821",
+     "name": "Centro de Salud Cerro Verde",
+     "lat": -16.4511785,
+     "lng": -71.615037
+    },
+    {
+     "wid": "1621822",
+     "name": "Cerro Verde, Mz. E",
+     "lat": -16.4520641,
+     "lng": -71.6158664
+    },
+    {
+     "wid": "1240075",
+     "name": "Parque a la Madre",
+     "lat": -16.4528064,
+     "lng": -71.6145473
+    },
+    {
+     "wid": "1240078",
+     "name": "Alto Cerro Verde",
+     "lat": -16.4529907,
+     "lng": -71.6125991
+    },
+    {
+     "wid": "1240082",
+     "name": "Virgen de las Peñas",
+     "lat": -16.4549378,
+     "lng": -71.6012536
+    },
+    {
+     "wid": "1240084",
+     "name": "Entrada a Virgen de las Peñas",
+     "lat": -16.4557612,
+     "lng": -71.5982037
+    },
+    {
+     "wid": "1240086",
+     "name": "Lorenzo Ballón",
+     "lat": -16.4517059,
+     "lng": -71.5893436
+    },
+    {
+     "wid": "1237898",
+     "name": "Las Praderas de Tiabaya",
+     "lat": -16.449803,
+     "lng": -71.5862906
+    },
+    {
+     "wid": "1237899",
+     "name": "Pedro Paulet Mostajo",
+     "lat": -16.4490396,
+     "lng": -71.5839541
+    },
+    {
+     "wid": "1237900",
+     "name": "Chusicani",
+     "lat": -16.4469601,
+     "lng": -71.5783323
+    },
+    {
+     "wid": "1237903",
+     "name": "Desvío Paisajista",
+     "lat": -16.4433305,
+     "lng": -71.5736967
+    },
+    {
+     "wid": "1237902",
+     "name": "Quequita",
+     "lat": -16.4353428,
+     "lng": -71.568804
+    },
+    {
+     "wid": "1622510",
+     "name": "Arancota",
+     "lat": -16.4329755,
+     "lng": -71.5673259
+    },
+    {
+     "wid": "1237901",
+     "name": "Fernandini",
+     "lat": -16.4315421,
+     "lng": -71.5665066
+    },
+    {
+     "wid": "1622511",
+     "name": "Parque de Tingo",
+     "lat": -16.4326096,
+     "lng": -71.5639002
+    },
+    {
+     "wid": "1237904",
+     "name": "Parroquia Santísima Trinidad de Tingo",
+     "lat": -16.4316942,
+     "lng": -71.5617398
+    },
+    {
+     "wid": "1622512",
+     "name": "Colegio Prescott",
+     "lat": -16.4292172,
+     "lng": -71.5596714
+    },
+    {
+     "wid": "1622513",
+     "name": "I.E. Nuestra Señora de Lourdes",
+     "lat": -16.4280387,
+     "lng": -71.5587106
+    },
+    {
+     "wid": "1233066",
+     "name": "Colegio San José",
+     "lat": -16.4241828,
+     "lng": -71.5555178
+    },
+    {
+     "wid": "1233077",
+     "name": "Ferreyros",
+     "lat": -16.4217706,
+     "lng": -71.5534661
+    },
+    {
+     "wid": "1622514",
+     "name": "Laive",
+     "lat": -16.4186435,
+     "lng": -71.5507123
+    },
+    {
+     "wid": "1622515",
+     "name": "San Isidro",
+     "lat": -16.4162777,
+     "lng": -71.5485858
+    },
+    {
+     "wid": "1233079",
+     "name": "Martinetti",
+     "lat": -16.4128135,
+     "lng": -71.5456544
+    },
+    {
+     "wid": "1622516",
+     "name": "Palacio Metropolitano de Bellas Artes",
+     "lat": -16.4085568,
+     "lng": -71.5421346
+    },
+    {
+     "wid": "1233087",
+     "name": "La Merced",
+     "lat": -16.4059293,
+     "lng": -71.5401786
+    }
+   ]
+  },
+  {
+   "title": "La Merced — Terminal Megabus AQP S.A.C. (Congata)",
+   "stops": [
+    {
+     "wid": "1233087",
+     "name": "La Merced",
+     "lat": -16.4059293,
+     "lng": -71.5401786
+    },
+    {
+     "wid": "1233092",
+     "name": "Álvarez Thomas",
+     "lat": -16.4066603,
+     "lng": -71.5395147
+    },
+    {
+     "wid": "1233094",
+     "name": "UTP",
+     "lat": -16.4084801,
+     "lng": -71.5410983
+    },
+    {
+     "wid": "1622517",
+     "name": "Palacio Metropolitano de Bellas Artes",
+     "lat": -16.4084972,
+     "lng": -71.5419559
+    },
+    {
+     "wid": "1622518",
+     "name": "Martinetti",
+     "lat": -16.4125353,
+     "lng": -71.5455941
+    },
+    {
+     "wid": "1233098",
+     "name": "San Isidro",
+     "lat": -16.4167056,
+     "lng": -71.5491271
+    },
+    {
+     "wid": "1622519",
+     "name": "Laive",
+     "lat": -16.4185166,
+     "lng": -71.5508571
+    },
+    {
+     "wid": "1233099",
+     "name": "Ferreyros - CAT",
+     "lat": -16.421709,
+     "lng": -71.5536208
+    },
+    {
+     "wid": "1233100",
+     "name": "Universidad La Salle",
+     "lat": -16.4240793,
+     "lng": -71.5555994
+    },
+    {
+     "wid": "1233102",
+     "name": "Gloria",
+     "lat": -16.4275267,
+     "lng": -71.5584939
+    },
+    {
+     "wid": "1622520",
+     "name": "Colegio Prescott",
+     "lat": -16.42869,
+     "lng": -71.5595073
+    },
+    {
+     "wid": "1237906",
+     "name": "Parque de Tingo",
+     "lat": -16.4326083,
+     "lng": -71.5637072
+    },
+    {
+     "wid": "1638146",
+     "name": "Puente Tingo",
+     "lat": -16.4312231,
+     "lng": -71.5655116
+    },
+    {
+     "wid": "1237907",
+     "name": "Fernandini",
+     "lat": -16.4315654,
+     "lng": -71.5665942
+    },
+    {
+     "wid": "1622521",
+     "name": "Arancota",
+     "lat": -16.4329162,
+     "lng": -71.5674332
+    },
+    {
+     "wid": "1237908",
+     "name": "Quequita",
+     "lat": -16.4353404,
+     "lng": -71.5688879
+    },
+    {
+     "wid": "1237909",
+     "name": "Desvío Paisajista",
+     "lat": -16.4430854,
+     "lng": -71.5736254
+    },
+    {
+     "wid": "1237910",
+     "name": "Alata",
+     "lat": -16.446684,
+     "lng": -71.5777024
+    },
+    {
+     "wid": "1237911",
+     "name": "Pedro Paulet Mostajo",
+     "lat": -16.448943,
+     "lng": -71.5838888
+    },
+    {
+     "wid": "1237912",
+     "name": "Las Praderas de Tiabaya",
+     "lat": -16.4496969,
+     "lng": -71.5861711
+    },
+    {
+     "wid": "1240094",
+     "name": "Lorenzo Ballón",
+     "lat": -16.4515245,
+     "lng": -71.58925
+    },
+    {
+     "wid": "1240095",
+     "name": "Entrada a Virgen de las Peñas",
+     "lat": -16.455743,
+     "lng": -71.5980887
+    },
+    {
+     "wid": "1240097",
+     "name": "Virgen de las Peñas",
+     "lat": -16.4549206,
+     "lng": -71.6010138
+    },
+    {
+     "wid": "1622522",
+     "name": "Alto Cerro Verde",
+     "lat": -16.4528837,
+     "lng": -71.6128623
+    },
+    {
+     "wid": "1240099",
+     "name": "Parque a la Madre",
+     "lat": -16.4527841,
+     "lng": -71.6143689
+    },
+    {
+     "wid": "1622523",
+     "name": "Cerro Verde, Mz. G",
+     "lat": -16.4521653,
+     "lng": -71.6157805
+    },
+    {
+     "wid": "1622524",
+     "name": "Centro de Salud Cerro Verde",
+     "lat": -16.4513262,
+     "lng": -71.6150445
+    },
+    {
+     "wid": "1622525",
+     "name": "Plaza Principal de Cerro Verde",
+     "lat": -16.4508894,
+     "lng": -71.6141197
+    },
+    {
+     "wid": "1240102",
+     "name": "Camino a Patio de Bombas",
+     "lat": -16.4502945,
+     "lng": -71.6137608
+    },
+    {
+     "wid": "1622526",
+     "name": "Pan de Azúcar",
+     "lat": -16.4493934,
+     "lng": -71.6159275
+    },
+    {
+     "wid": "1240103",
+     "name": "Plaza de Álvarez Thomas",
+     "lat": -16.4477453,
+     "lng": -71.617862
+    },
+    {
+     "wid": "1240104",
+     "name": "Estadio Municipal Segundo Calderón Chávez",
+     "lat": -16.4466363,
+     "lng": -71.6191598
+    },
+    {
+     "wid": "1240105",
+     "name": "I.E. Alma Mater de Congata",
+     "lat": -16.4448298,
+     "lng": -71.6211689
+    },
+    {
+     "wid": "1240106",
+     "name": "Ignacio Álvarez Thomas",
+     "lat": -16.4434101,
+     "lng": -71.6220695
+    },
+    {
+     "wid": "1622527",
+     "name": "Álvarez Thomas, Mz. V",
+     "lat": -16.4421241,
+     "lng": -71.6228256
+    },
+    {
+     "wid": "1622528",
+     "name": "Álvarez Thomas (Sector 1)",
+     "lat": -16.4412024,
+     "lng": -71.6234002
+    },
+    {
+     "wid": "1622529",
+     "name": "Parque 2 Región Sierra",
+     "lat": -16.442124,
+     "lng": -71.6249076
+    },
+    {
+     "wid": "1622530",
+     "name": "Juan El Bueno",
+     "lat": -16.4438757,
+     "lng": -71.6241485
+    },
+    {
+     "wid": "1622531",
+     "name": "Terminal Megabus AQP S.A.C. (Congata)",
+     "lat": -16.4455811,
+     "lng": -71.6223085
+    }
+   ]
+  }
+ ]
+}

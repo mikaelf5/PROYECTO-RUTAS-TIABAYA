@@ -1,0 +1,67 @@
+// Tema Bootstrap 5.3 de «Tiabaya en Ruta» — estilo editorial.
+// Papel claro, tinta negra y un solo acento rojo; títulos condensados en mayúsculas.
+// Igual que en los ejemplos oficiales de Bootstrap (examples/vite), se
+// sobrescriben las variables Sass ANTES de importar Bootstrap.
+
+// --- Paleta ---
+$primary: #111111; // tinta
+$secondary: #6b6862;
+$success: #1f7a5a;
+$info: #e0241b; // acento rojo
+$warning: #c98a06;
+$danger: #b3261e;
+$light: #f4f2ed;
+$dark: #111111;
+
+// --- Tipografía ---
+$font-family-sans-serif: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$headings-font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+$font-family-monospace: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-weight: 400;
+$headings-line-height: 1.05;
+$font-size-base: 0.95rem;
+
+// --- Superficies: esquinas rectas, líneas finas, sin sombras ---
+$body-bg: #ebe8e1;
+$body-color: #111111;
+$body-secondary-color: #5f5b54;
+$body-tertiary-bg: #e2dfd7;
+$border-color: #cfcac0;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-radius-xl: 0;
+$border-radius-xxl: 0;
+$border-radius-pill: 50rem;
+$card-border-color: #cfcac0;
+$card-cap-bg: transparent;
+$card-bg: #f4f2ed;
+$box-shadow-sm: none;
+$box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+$link-color: #111111;
+$link-decoration: underline;
+$min-contrast-ratio: 3;
+
+// --- Modo oscuro ---
+$body-bg-dark: #0f0f0f;
+$body-color-dark: #ebe8e1;
+$body-secondary-color-dark: #a8a39a;
+$body-tertiary-bg-dark: #1b1b1b;
+$border-color-dark: #2e2c29;
+$primary-text-emphasis-dark: #ebe8e1;
+$link-color-dark: #ebe8e1;
+
+// --- Navegación / formularios ---
+$nav-pills-link-active-bg: $primary;
+$input-btn-focus-color: rgba(224, 36, 27, 0.35);
+$input-bg: #f8f7f3;
+$form-check-input-checked-bg-color: $info;
+$form-check-input-checked-border-color: $info;
+$btn-font-weight: 600;
+$table-cell-padding-y: 0.55rem;
+$table-cell-padding-x: 0.6rem;
+$table-th-font-weight: 600;
+$offcanvas-bg-color: #ebe8e1;
+$dropdown-link-active-bg: #111111;
+
+@import 'bootstrap/scss/bootstrap';
