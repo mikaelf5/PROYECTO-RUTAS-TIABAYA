@@ -113,10 +113,10 @@ export function ArrivalsTable({ arrivals, limit = 8, compact }: { arrivals: Arri
           <tr>
             <th>Línea</th>
             <th>Destino</th>
-            <th>Unidad</th>
+            <th className="d-none d-sm-table-cell">Unidad</th>
             <th className="num">Llega en</th>
-            <th className="num">Hora</th>
-            <th className="num">Estado</th>
+            <th className="num d-none d-md-table-cell">Hora</th>
+            <th className="num d-none d-sm-table-cell">Estado</th>
           </tr>
         </thead>
         <tbody>
@@ -125,11 +125,16 @@ export function ArrivalsTable({ arrivals, limit = 8, compact }: { arrivals: Arri
               <td>
                 <RouteBadge id={a.routeId} size="sm" />
               </td>
-              <td className="dest">{a.headsign}</td>
-              <td className="mono">{a.vehicleCode}</td>
+              <td className="dest">
+                {a.headsign}
+                <small className="d-sm-none">
+                  Llega {fmtHM(a.estimated)} · <span className={delayClass(a.delay)}>{fmtDelay(a.delay)}</span>
+                </small>
+              </td>
+              <td className="mono d-none d-sm-table-cell">{a.vehicleCode}</td>
               <td className="num eta">{eta(a)}</td>
-              <td className="num mono">{fmtHM(a.estimated)}</td>
-              <td className={`num ${delayClass(a.delay)}`}>{fmtDelay(a.delay)}</td>
+              <td className="num mono d-none d-md-table-cell">{fmtHM(a.estimated)}</td>
+              <td className={`num d-none d-sm-table-cell ${delayClass(a.delay)}`}>{fmtDelay(a.delay)}</td>
             </tr>
           ))}
         </tbody>

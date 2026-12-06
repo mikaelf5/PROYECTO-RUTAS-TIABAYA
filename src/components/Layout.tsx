@@ -19,14 +19,17 @@ const BOTTOM = ['/', '/mapa', '/paraderos', '/panel', '/control'];
 
 function Brand() {
   return (
-    <NavLink to="/" className="navbar-brand ed-brand d-flex align-items-center gap-3 me-auto me-lg-3" aria-label="Tiabaya en Ruta — inicio">
-      <span className="ed-brand__name">
-        Tiabaya en Ruta<span className="ed-brand__dot" aria-hidden="true" />
-      </span>
-      <span className="ed-brand__tag d-none d-xl-block">
-        Información y monitoreo
-        <br />
-        del transporte público
+    <NavLink to="/" className="navbar-brand brand d-flex align-items-center gap-2 me-auto me-lg-4" aria-label="Tiabaya en Ruta — inicio">
+      <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true" className="flex-none brand__logo">
+        <rect width="64" height="64" rx="18" fill="currentColor" />
+        <path d="M14 42c8-20 28-20 36 0" stroke="#d92d20" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <circle cx="14" cy="42" r="5.5" fill="#ece9e2" />
+        <circle cx="50" cy="42" r="5.5" fill="#ece9e2" />
+        <circle cx="32" cy="27" r="5.5" fill="#d92d20" />
+      </svg>
+      <span className="d-flex flex-column lh-1">
+        <span className="brand__name">Tiabaya en Ruta</span>
+        <span className="brand__tag d-none d-sm-block">Tu bus, en tiempo real</span>
       </span>
     </NavLink>
   );
@@ -107,7 +110,7 @@ export default function Layout() {
       <footer className="app-footer border-top py-4 mt-auto">
         <div className="container-xxl d-flex flex-column flex-md-row gap-2 justify-content-between small text-body-secondary">
           <div>
-            <strong className="text-body ed-brand__name ed-brand__name--sm">Tiabaya en Ruta</strong> · Prototipo académico de innovación · Tiabaya, Arequipa, Perú
+            <strong className="text-body">Tiabaya en Ruta</strong> · Prototipo académico de innovación · Tiabaya, Arequipa, Perú
           </div>
           <div>Mapa © colaboradores de OpenStreetMap · CARTO</div>
         </div>

@@ -8,11 +8,11 @@ Prototipo para el distrito de Tiabaya (Arequipa, Perú): un pasajero elige un pa
 
 ---
 
-## Diseño (versión 1.2 — Bootstrap, estilo editorial)
+## Diseño (versión 1.3 — Bootstrap, estilo con línea de tiempo)
 
 La interfaz se rediseñó con **Bootstrap 5.3** y **Bootstrap Icons**, siguiendo la estructura de los ejemplos oficiales (`twbs/examples`, carpeta *vite*): el tema se define con variables Sass en `src/scss/bootstrap-theme.scss` y luego se importa Bootstrap. Los estilos propios del sistema (insignias de ruta, mapa, panel LED) están en `src/styles.css`.
 
-Estilo visual editorial: fondo papel claro, tinta negra y un solo acento rojo; títulos condensados en mayúsculas (Anton), texto en Inter, secciones numeradas, líneas finas, esquinas rectas y mapa en blanco y negro. Los avisos de simulación se muestran como una línea discreta.
+Estilo inspirado en una página de una sola columna con línea de tiempo: fondo crema, tinta negra y un solo acento rojo; títulos en Bricolage Grotesque, texto en Atkinson Hyperlegible Next (pensada para leerse fácil), palabras clave resaltadas como con plumón, tarjetas redondeadas, un "Cómo funciona" en pasos con nodos de colores y un único bloque rojo sólido para la llamada principal. Botones de 44 px como mínimo para el dedo. Los avisos de simulación se muestran como una línea discreta.
 
 - **Web y celular:** rejilla responsive; en el celular hay menú lateral (offcanvas), barra inferior de accesos rápidos, cabecera en dos filas y el detalle del mapa aparece como hoja inferior.
 - **Modo claro / oscuro / automático** (selector en la cabecera o en el menú), basado en el ejemplo *color-modes*.
@@ -129,6 +129,6 @@ Ese archivo contiene toda la aplicación (código, estilos, fuentes y datos). Se
 
 ## Tecnologías
 
-React 18 · TypeScript 5 · Vite 5 · Bootstrap 5.3 · Bootstrap Icons · React Router 6 · Leaflet 1.9 · OpenStreetMap · OSRM · Vitest · Python 3 · Puppeteer · Anton, Inter, JetBrains Mono.
+React 18 · TypeScript 5 · Vite 5 · Bootstrap 5.3 · Bootstrap Icons · React Router 6 · Leaflet 1.9 · OpenStreetMap · OSRM · Vitest · Python 3 · Puppeteer · Bricolage Grotesque, Atkinson Hyperlegible Next, JetBrains Mono.
 
 Cartografía © colaboradores de OpenStreetMap (ODbL).
